@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Search, Edit, Trash2, X, FolderTree, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import Toast from "@/components/Toast";
 import * as LucideIcons from "lucide-react";
 import { uploadToImgbb } from "@/lib/imgbb";
@@ -51,8 +51,8 @@ export default function CategoriesPage() {
 
   const fetchCategories = async () => {
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from('categories')
         .select('*')
         .order('name', { ascending: true });
@@ -103,11 +103,11 @@ export default function CategoriesPage() {
 
     try {
       setIsCreating(true);
-      const supabase = createClient();
+      const database = createClient();
       const slug = formData.slug || generateSlug(formData.name);
       const id = formData.id || slug;
 
-      const { data, error } = await supabase
+      const { data, error } = await database
         .from('categories')
         .insert({
           id,
@@ -165,10 +165,10 @@ export default function CategoriesPage() {
 
     try {
       setIsUpdating(true);
-      const supabase = createClient();
+      const database = createClient();
       const slug = formData.slug || generateSlug(formData.name);
 
-      const { error } = await supabase
+      const { error } = await database
         .from('categories')
         .update({
           name: formData.name,
@@ -221,8 +221,8 @@ export default function CategoriesPage() {
 
     try {
       setDeletingIds(prev => new Set(prev).add(categoryId));
-      const supabase = createClient();
-      const { error } = await supabase
+      const database = createClient();
+      const { error } = await database
         .from('categories')
         .delete()
         .eq('id', categoryId);

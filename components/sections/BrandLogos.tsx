@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 export default function BrandLogos() {
   const [mounted, setMounted] = useState(false);
@@ -19,10 +19,10 @@ export default function BrandLogos() {
     
     const loadData = async () => {
       try {
-        const supabase = createClient();
+        const database = createClient();
         
         // Load settings
-        const { data: settings } = await supabase
+        const { data: settings } = await database
           .from('site_settings')
           .select('brand_section_title, brand_section_subtitle')
           .single();
@@ -33,7 +33,7 @@ export default function BrandLogos() {
         }
         
         // Load brands
-        const { data, error } = await supabase
+        const { data, error } = await database
           .from('products')
           .select('brand')
           .eq('status', 'active');

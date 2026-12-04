@@ -11,7 +11,7 @@ import {
   Clock,
   CheckCircle
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -222,7 +222,7 @@ export default function AdminDashboardPage() {
 
   const fetchDashboardData = async () => {
     try {
-      const supabase = createClient();
+      const database = createClient();
 
       // Fetch users using API route (requires Service Role Key)
       const usersResponse = await fetch('/api/admin/users');
@@ -233,9 +233,9 @@ export default function AdminDashboardPage() {
       }
 
       const [productsResult, ordersResult, orderItemsResult, unansweredQs, answeredQs] = await Promise.all([
-        supabase.from('products').select('id').eq('status', 'active'),
-        supabase.from('orders').select('*'),
-        supabase.from('order_items').select(`
+        database.from('products').select('id').eq('status', 'active'),
+        database.from('orders').select('*'),
+        database.from('order_items').select(`
           product_id,
           quantity,
           products (
@@ -243,8 +243,8 @@ export default function AdminDashboardPage() {
             name
           )
         `),
-        supabase.from('questions').select('id,name,content,created_at').is('answered_at', null).order('created_at', { ascending: false }).limit(5),
-        supabase.from('questions').select('id,name,content,answered_at').not('answered_at', 'is', null).order('answered_at', { ascending: false }).limit(5),
+        database.from('questions').select('id,name,content,created_at').is('answered_at', null).order('created_at', { ascending: false }).limit(5),
+        database.from('questions').select('id,name,content,answered_at').not('answered_at', 'is', null).order('answered_at', { ascending: false }).limit(5),
       ]);
 
       const products = productsResult.data || [];

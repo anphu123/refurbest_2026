@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/database/server";
 
 interface NewsItem {
   id: string;
@@ -18,8 +18,8 @@ interface NewsItem {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   try {
     const { slug } = await params;
-    const supabase = await createClient();
-    const { data } = await supabase
+    const database = await createClient();
+    const { data } = await database
       .from('news')
       .select('*')
       .eq('slug', slug)

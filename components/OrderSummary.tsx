@@ -25,10 +25,8 @@ export default function OrderSummary({ items: propItems, shippingFee: propShippi
     }
     return total;
   }, 0);
-  const shippingThreshold = 2000000;
-  const shippingFee = propShippingFee !== undefined ? propShippingFee : (totalPrice >= shippingThreshold ? 0 : 30000);
+  const shippingFee = propShippingFee ?? 0;
   const finalTotal = totalPrice + shippingFee;
-  const isFreeShipping = shippingFee === 0;
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -149,35 +147,10 @@ export default function OrderSummary({ items: propItems, shippingFee: propShippi
               <Truck className="w-3 h-3" />
               Phí vận chuyển:
             </span>
-            <span className={`font-medium ${isFreeShipping ? 'text-green-600' : ''}`}>
-              {isFreeShipping ? 'Miễn phí' : formatPrice(shippingFee)}
+            <span className="font-medium text-gray-700">
+              {shippingFee > 0 ? formatPrice(shippingFee) : 'Theo phí ĐVVC'}
             </span>
           </div>
-          
-          {/* Free Shipping Progress */}
-          {!isFreeShipping && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-200 rounded-lg p-3"
-            >
-              <div className="flex items-center gap-2 text-sm mb-2">
-                <Sparkles className="w-4 h-4 text-orange-500" />
-                <span className="text-orange-700 font-medium">Miễn phí vận chuyển</span>
-              </div>
-              <div className="w-full bg-orange-200 rounded-full h-2 mb-2">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${(totalPrice / shippingThreshold) * 100}%` }}
-                  transition={{ duration: 1, delay: 0.5 }}
-                  className="bg-gradient-to-r from-orange-500 to-yellow-500 h-2 rounded-full"
-                />
-              </div>
-              <p className="text-xs text-orange-700">
-                Mua thêm {formatPrice(shippingThreshold - totalPrice)} để được miễn phí vận chuyển
-              </p>
-            </motion.div>
-          )}
           
           {/* Total */}
           <div className="flex justify-between text-lg font-bold border-t border-gray-200 pt-3">
@@ -213,11 +186,11 @@ export default function OrderSummary({ items: propItems, shippingFee: propShippi
             </div>
             <div className="flex items-center gap-1">
               <CheckCircle className="w-3 h-3" />
-              <span>Bảo hành chính hãng</span>
+              <span>Bảo hành 6 tháng / Hãng</span>
             </div>
             <div className="flex items-center gap-1">
               <CheckCircle className="w-3 h-3" />
-              <span>Đổi trả 30 ngày</span>
+              <span>Đổi trả 7 ngày</span>
             </div>
           </div>
         </div>
@@ -233,15 +206,15 @@ export default function OrderSummary({ items: propItems, shippingFee: propShippi
           <div className="space-y-2 text-sm text-green-700">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-              <span>Giao hàng nhanh 2-4 giờ tại TP.HCM</span>
+              <span>Nội thành 1–2 ngày làm việc</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-              <span>Giao hàng 1-2 ngày tại các tỉnh khác</span>
+              <span>Ngoại tỉnh 2–4 ngày làm việc</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-              <span>Miễn phí vận chuyển đơn hàng từ 2 triệu</span>
+              <span>Phí ship tính theo đơn vị vận chuyển</span>
             </div>
           </div>
         </div>

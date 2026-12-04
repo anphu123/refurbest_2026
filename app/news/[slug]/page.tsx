@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Botchat from "@/components/Botchat";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { ArrowLeft, Calendar, User, Eye, Clock, Star, TrendingUp, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,10 +53,10 @@ export default function NewsDetailPage() {
   const loadNews = async () => {
     try {
       setLoading(true);
-      const supabase = createClient();
+      const database = createClient();
       
       // Load current news
-      const { data, error } = await supabase
+      const { data, error } = await database
         .from('news')
         .select('*')
         .eq('slug', slug)
@@ -71,13 +71,13 @@ export default function NewsDetailPage() {
       setNews(data as NewsItem);
 
       // Update views
-      await supabase
+      await database
         .from('news')
         .update({ views: (data.views || 0) + 1 })
         .eq('id', data.id);
 
       // Load related news
-      const { data: relatedData } = await supabase
+      const { data: relatedData } = await database
         .from('news')
         .select('*')
         .eq('status', 'published')
@@ -90,7 +90,7 @@ export default function NewsDetailPage() {
       }
 
       // Load featured products
-      const { data: productsData } = await supabase
+      const { data: productsData } = await database
         .from('products')
         .select('*')
         .eq('status', 'active')

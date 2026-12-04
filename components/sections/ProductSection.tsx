@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import ProductCard from "@/components/ProductCard";
 import { ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 interface ProductSectionProps {
   title: string;
@@ -17,7 +17,7 @@ interface ProductSectionProps {
 export default function ProductSection({ 
   title, 
   categoryIds,
-  bgColor = "bg-gradient-to-r from-red-600 to-red-500",
+  bgColor = "bg-gradient-to-r from-green-800 to-green-600",
   bannerImage,
   bannerText
 }: ProductSectionProps) {
@@ -27,8 +27,8 @@ export default function ProductSection({
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('products')
           .select('*')
           .eq('status', 'active')
@@ -120,7 +120,7 @@ export default function ProductSection({
             {/* Xem thêm button */}
             {sectionProducts.length > 10 && (
               <div className="text-center mt-6">
-                <button className="text-red-600 font-semibold hover:text-red-700 border-2 border-red-600 hover:border-red-700 px-8 py-3 rounded-lg transition-all hover:bg-red-50">
+                <button className="text-green-600 font-semibold hover:text-green-700 border-2 border-green-600 hover:border-green-700 px-8 py-3 rounded-lg transition-all hover:bg-green-50">
                   Xem thêm {sectionProducts.length - 10} sản phẩm
                 </button>
               </div>

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { Search, X, TrendingUp, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 interface SearchResult {
   id: string;
@@ -63,10 +63,10 @@ export default function SearchBox() {
 
   const searchProducts = async (searchQuery: string) => {
     try {
-      const supabase = createClient();
+      const database = createClient();
       
       // First get products
-      const { data: products, error: productsError } = await supabase
+      const { data: products, error: productsError } = await database
         .from("products")
         .select("id, name, brand, image, category")
         .ilike("name", `%${searchQuery}%`)
@@ -74,7 +74,7 @@ export default function SearchBox() {
         .limit(6);
 
       if (productsError) {
-        console.error("Supabase search error:", productsError);
+        console.error("Product search error:", productsError);
         setResults([]);
         return;
       }
@@ -87,7 +87,7 @@ export default function SearchBox() {
 
       // Get variants for these products to get prices
       const productIds = products.map(p => p.id);
-      const { data: variants, error: variantsError } = await supabase
+      const { data: variants, error: variantsError } = await database
         .from("product_variants")
         .select("product_id, price")
         .in("product_id", productIds)
@@ -176,7 +176,7 @@ export default function SearchBox() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setIsOpen(true)}
-          className="w-full pl-8 sm:pl-12 pr-10 sm:pr-12 py-2 sm:py-3.5 border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:border-green-500 focus:ring-2 sm:focus:ring-4 focus:ring-green-100 transition-all font-medium text-xs sm:text-sm"
+          className="w-full pl-8 sm:pl-12 pr-10 sm:pr-12 py-2 sm:py-3.5 border border-slate-200 bg-slate-50 rounded-full focus:outline-none focus:border-green-600 focus:bg-white focus:ring-4 focus:ring-green-100 transition-all font-medium text-xs sm:text-sm"
         />
         {query && (
           <button

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Send, Headphones, Bot, Package, Settings, ArrowLeft, ShoppingBag, AlertCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuthStore } from "@/lib/stores/auth";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -123,8 +123,8 @@ export default function Botchat() {
   useEffect(() => {
     const fetchAgentInfo = async () => {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('ai_settings')
           .select('agent_name, agent_avatar, agent_title')
           .maybeSingle();
@@ -155,8 +155,8 @@ export default function Botchat() {
     if (!user) return;
     setLoading(true);
     try {
-      const supabase = createClient();
-      const { data } = await supabase
+      const database = createClient();
+      const { data } = await database
         .from('orders')
         .select('*')
         .eq('user_id', user.id)
@@ -171,8 +171,8 @@ export default function Botchat() {
     if (!user) return;
     setLoading(true);
     try {
-      const supabase = createClient();
-      const { data: ordersData } = await supabase
+      const database = createClient();
+      const { data: ordersData } = await database
         .from('orders')
         .select('id, created_at')
         .eq('user_id', user.id)
@@ -184,7 +184,7 @@ export default function Botchat() {
       }
 
       const orderIds = ordersData.map(o => o.id);
-      const { data: orderItems } = await supabase
+      const { data: orderItems } = await database
         .from('order_items')
         .select('order_id, product_id')
         .in('order_id', orderIds);
@@ -195,7 +195,7 @@ export default function Botchat() {
       }
 
       const productIds = Array.from(new Set(orderItems.map(item => item.product_id)));
-      const { data: products } = await supabase
+      const { data: products } = await database
         .from('products')
         .select('*')
         .in('id', productIds);
@@ -250,8 +250,8 @@ export default function Botchat() {
   const fetchChatMessages = async () => {
     if (!user) return;
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from('chat_messages')
         .select('*')
         .eq('user_id', user.id)
@@ -315,11 +315,11 @@ export default function Botchat() {
     setError(null);
     
     try {
-      const supabase = createClient();
+      const database = createClient();
       console.log('Sending message:', { user_id: user.id, message: msgText });
       
       // 1. Save user message to chat_messages (for admin to see)
-      const { data, error: insertError } = await supabase
+      const { data, error: insertError } = await database
         .from('chat_messages')
         .insert({
           user_id: user.id,
@@ -382,7 +382,7 @@ export default function Botchat() {
         if (aiData.success && aiData.message) {
           // AI responded successfully
           // Add AI response to chat_messages (as admin message so it shows up)
-          const { data: aiMessageData, error: aiInsertError } = await supabase
+          const { data: aiMessageData, error: aiInsertError } = await database
             .from('chat_messages')
             .insert({
               user_id: user.id,

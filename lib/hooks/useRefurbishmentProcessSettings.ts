@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 interface ProcessStep {
   icon: string;
@@ -23,7 +23,7 @@ interface RefurbishmentProcessSettings {
 export function useRefurbishmentProcessSettings() {
   const [settings, setSettings] = useState<RefurbishmentProcessSettings | null>(null);
   const [loading, setLoading] = useState(true);
-  const supabase = createClient();
+  const database = createClient();
 
   useEffect(() => {
     fetchSettings();
@@ -31,7 +31,7 @@ export function useRefurbishmentProcessSettings() {
 
   const fetchSettings = async () => {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await database
         .from("refurbishment_process_settings")
         .select("*")
         .single();

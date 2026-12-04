@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Mail, Download, Trash2, Search, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import Toast from "@/components/Toast";
 
 interface Newsletter {
@@ -27,8 +27,8 @@ export default function NewslettersPage() {
 
   const loadNewsletters = async () => {
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from('newsletters')
         .select('*')
         .order('subscribed_at', { ascending: false });
@@ -46,8 +46,8 @@ export default function NewslettersPage() {
     if (!confirm('Bạn có chắc muốn xóa email này?')) return;
 
     try {
-      const supabase = createClient();
-      const { error } = await supabase
+      const database = createClient();
+      const { error } = await database
         .from('newsletters')
         .delete()
         .eq('id', id);

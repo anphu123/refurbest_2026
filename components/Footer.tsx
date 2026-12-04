@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, Facebook, Instagram, Youtube, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useSiteSettings } from "@/lib/hooks/useSiteSettings";
+import { LEGAL_ENTITY } from "@/data/legalPolicies";
 import NewsletterForm from "./NewsletterForm";
 
 export default function Footer() {
@@ -19,7 +20,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-xs sm:text-sm mb-4 sm:mb-6 leading-relaxed text-gray-300">
-              Thiết bị công nghệ tân trang đáng tin cậy - Tiết kiệm thông minh, bảo hành 12 tháng.
+              Thiết bị công nghệ đã qua sử dụng kiểm định minh bạch - Tiết kiệm thông minh, bảo hành theo hãng hoặc 6 tháng tại Refurbest.
             </p>
             <div className="flex gap-2 sm:gap-3">
               {settings.facebookUrl && (
@@ -56,7 +57,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/product" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                <Link href="/home#san-pham" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   Sản phẩm
                 </Link>
@@ -90,7 +91,7 @@ export default function Footer() {
 
           {/* About - Mobile Optimized */}
           <div>
-            <h3 className="font-bold text-white mb-4 sm:mb-6 text-base sm:text-lg">Về chúng tôi</h3>
+            <h3 className="font-bold text-white mb-4 sm:mb-6 text-base sm:text-lg">Chính sách & quy định</h3>
             <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
               <li>
                 <Link href="/gioi-thieu" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
@@ -99,33 +100,45 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                <Link href="/chinh-sach#dieu-kien-cung-cap" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Tuyển dụng
+                  Điều kiện cung cấp dịch vụ
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
-                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Tin tức & Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
-                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Hệ thống cửa hàng
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                <Link href="/chinh-sach#bao-mat" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   Chính sách bảo mật
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                <Link href="/chinh-sach#gia" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Điều khoản sử dụng
+                  Chính sách giá
+                </Link>
+              </li>
+              <li>
+                <Link href="/chinh-sach#van-chuyen" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Giao hàng, đổi trả & hoàn tiền
+                </Link>
+              </li>
+              <li>
+                <Link href="/chinh-sach#thanh-toan" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Chính sách thanh toán
+                </Link>
+              </li>
+              <li>
+                <Link href="/chinh-sach#ho-tro" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Hỗ trợ trực tuyến
+                </Link>
+              </li>
+              <li>
+                <Link href="/chinh-sach#phan-anh" className="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Tiếp nhận & giải quyết khiếu nại
                 </Link>
               </li>
             </ul>
@@ -159,14 +172,30 @@ export default function Footer() {
                   <MapPin className="w-5 h-5 text-green-300" />
                 </div>
                 <div>
-                  <div className="font-semibold text-white mb-1">Địa chỉ</div>
-                  <p className="text-green-200">{settings.address || 'Giao hàng toàn quốc'}</p>
+                  <div className="font-semibold text-white mb-1">Địa chỉ tiếp nhận</div>
+                  <p className="text-green-200">{settings.address || LEGAL_ENTITY.servicePoint}</p>
                 </div>
               </li>
             </ul>
-            <div className="text-center text-sm text-gray-300 mt-6 pt-6 border-t border-gray-700/50">
-              <p className="font-semibold text-white mb-1">CÔNG TY CỔ PHẦN CÔNG NGHỆ CELEBI VIỆT NAM</p>
-              <p>Mã số thuế: <span className="text-white">0109163757</span></p>
+            <div className="text-xs sm:text-sm text-gray-300 mt-6 pt-6 border-t border-gray-700/50 space-y-1.5">
+              <p className="font-semibold text-white">{LEGAL_ENTITY.companyName}</p>
+              <p>Mã số thuế / Số ĐKDN: <span className="text-white font-medium">{LEGAL_ENTITY.taxId}</span> (Sở KH&amp;ĐT TP. Hồ Chí Minh)</p>
+              <p className="text-gray-300">Trụ sở chính: {LEGAL_ENTITY.headquarters}</p>
+              {/* <div className="pt-3">
+                <a
+                  href="http://online.gov.vn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Đã thông báo Bộ Công Thương"
+                  className="inline-block"
+                >
+                  <img
+                    src="/logo-da-thong-bao-bo-cong-thuong-mau-xanh.png"
+                    alt="Đã thông báo Bộ Công Thương"
+                    className="h-12 w-auto object-contain"
+                  />
+                </a>
+              </div> */}
             </div>
           </div>
         </div>
@@ -179,7 +208,7 @@ export default function Footer() {
       <div className="border-t border-gray-700 bg-gray-900">
         <div className="container mx-auto px-4 py-6">
           <p className="text-center text-sm text-gray-400">
-            © 2025 <span className="text-white font-semibold">Refurbest</span>. Tất cả quyền được bảo lưu.
+            © 2026 <span className="text-white font-semibold">Refurbest</span>. Tất cả quyền được bảo lưu.
           </p>
         </div>
       </div>

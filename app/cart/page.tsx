@@ -253,8 +253,8 @@ export default function CartPage() {
                       <Truck className="w-3 h-3" />
                       Phí vận chuyển:
                     </span>
-                    <span className={`font-medium ${shippingFee === 0 ? 'text-green-600' : 'text-gray-900'}`}>
-                      {shippingFee === 0 ? 'Miễn phí' : formatPrice(shippingFee)}
+                    <span className="font-medium text-gray-700">
+                      Theo phí đơn vị vận chuyển
                     </span>
                   </div>
                   
@@ -335,34 +335,26 @@ export default function CartPage() {
                 {/* Security Badge */}
                 <div className="flex items-center justify-center gap-2 mt-3 sm:mt-4 text-[10px] sm:text-xs text-gray-500">
                   <Shield className="w-3 h-3 sm:w-4 sm:h-4 text-gray-400" />
-                  <span>Bảo mật bởi Hoithoxanh</span>
+                  <span>Bảo mật bởi Refurbest</span>
                 </div>
               </div>
 
               {/* Shipping Info */}
-              {totalPrice < shippingThreshold && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-200 rounded-xl p-4"
-                >
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-500" />
-                    <span className="text-orange-700">
-                      Mua thêm {formatPrice(shippingThreshold - totalPrice)} để được miễn phí vận chuyển
-                    </span>
-                  </div>
-                </motion.div>
-              )}
+              <div className="bg-green-50 border border-green-200 rounded-xl p-4">
+                <div className="flex items-center gap-2 text-sm">
+                  <Truck className="w-4 h-4 text-green-600 shrink-0" />
+                  <span className="text-green-800">
+                    Phí vận chuyển được tính theo biểu phí của đơn vị vận chuyển khi đặt hàng.
+                  </span>
+                </div>
+              </div>
 
               {/* Payment Methods */}
               <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
                 <h4 className="font-semibold text-gray-900 mb-3 text-sm">Chấp nhận thanh toán</h4>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <div className="bg-gray-100 rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700">ZaloPay</div>
-                  <div className="bg-gray-100 rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700">VietinBank</div>
-                  <div className="bg-gray-100 rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700">TECHCOMBANK</div>
-                  <div className="bg-gray-100 rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700">MB</div>
+                  <div className="bg-gray-100 rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700">COD (Đồng kiểm)</div>
+                  <div className="bg-gray-100 rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700">Chuyển khoản Vietcombank</div>
                 </div>
               </div>
             </motion.div>

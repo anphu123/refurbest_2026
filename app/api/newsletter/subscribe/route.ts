@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/database/server';
 import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {
@@ -12,10 +12,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = await createClient();
+    const database = await createClient();
 
     // Check if email already exists
-    const { data: existing } = await supabase
+    const { data: existing } = await database
       .from('newsletters')
       .select('id, is_active')
       .eq('email', email)
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
         );
       } else {
         // Reactivate subscription
-        const { error } = await supabase
+        const { error } = await database
           .from('newsletters')
           .update({ is_active: true, subscribed_at: new Date().toISOString() })
           .eq('id', existing.id);
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     }
 
     // Insert new subscription
-    const { error } = await supabase
+    const { error } = await database
       .from('newsletters')
       .insert({ email });
 

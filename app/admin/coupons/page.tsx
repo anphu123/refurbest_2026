@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Gift, Plus, Search, X, Calendar, Tag, DollarSign, Users, Edit, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import Toast from "@/components/Toast";
 
 interface Coupon {
@@ -54,8 +54,8 @@ export default function CouponsPage() {
   const fetchCoupons = async () => {
     try {
       setLoading(true);
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from('coupons')
         .select('*')
         .order('created_at', { ascending: false });
@@ -95,7 +95,7 @@ export default function CouponsPage() {
 
     try {
       setIsSaving(true);
-      const supabase = createClient();
+      const database = createClient();
       const couponData: any = {
         code: formData.code.toUpperCase(),
         name: formData.name,
@@ -111,7 +111,7 @@ export default function CouponsPage() {
       };
 
       if (isEditMode && editingCouponId) {
-        const { error } = await supabase
+        const { error } = await database
           .from('coupons')
           .update(couponData)
           .eq('id', editingCouponId);
@@ -119,7 +119,7 @@ export default function CouponsPage() {
         if (error) throw error;
         setToast({ message: "Cập nhật mã giảm giá thành công!", type: "success" });
       } else {
-        const { error } = await supabase
+        const { error } = await database
           .from('coupons')
           .insert(couponData);
 
@@ -161,8 +161,8 @@ export default function CouponsPage() {
 
     try {
       setDeletingIds(prev => new Set(prev).add(id));
-      const supabase = createClient();
-      const { error } = await supabase
+      const database = createClient();
+      const { error } = await database
         .from('coupons')
         .delete()
         .eq('id', id);
@@ -185,9 +185,9 @@ export default function CouponsPage() {
   const handleToggleStatus = async (id: string, currentStatus: string) => {
     try {
       setTogglingIds(prev => new Set(prev).add(id));
-      const supabase = createClient();
+      const database = createClient();
       const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
-      const { error } = await supabase
+      const { error } = await database
         .from('coupons')
         .update({ status: newStatus })
         .eq('id', id);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import * as LucideIcons from "lucide-react";
 
 export default function QuickCategories() {
@@ -12,8 +12,8 @@ export default function QuickCategories() {
   useEffect(() => {
     const loadCategories = async () => {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('categories')
           .select('*')
           .order('name');

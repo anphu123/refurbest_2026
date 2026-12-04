@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { Product, ProductVariant } from "@/types";
 import { formatPrice } from "@/lib/utils";
 import {
@@ -60,8 +60,8 @@ export default function ProductDetailPage() {
     const loadProduct = async () => {
       try {
         setLoading(true);
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('products')
           .select('*, variants:product_variants(*)')
           .eq('id', productId)
@@ -81,7 +81,7 @@ export default function ProductDetailPage() {
           }
 
           // Load related products
-          const { data: relatedData, error: relatedError } = await supabase
+          const { data: relatedData, error: relatedError } = await database
             .from('products')
             .select('*, variants:product_variants(*)')
             .eq('status', 'active')
@@ -146,9 +146,9 @@ export default function ProductDetailPage() {
 
   let images: string[] = [];
 
-  // Combine all images: main image first, then gallery, then variant images
-  if (mainImage.length > 0 || productImages.length > 0 || variantImages.length > 0) {
-    const allImages = [...mainImage, ...productImages, ...variantImages];
+  // Combine all images: active variant images first so switching variants updates the main photo
+  if (variantImages.length > 0 || mainImage.length > 0 || productImages.length > 0) {
+    const allImages = [...variantImages, ...mainImage, ...productImages];
     images = Array.from(new Set(allImages)); // Remove duplicates while preserving order
   } else {
     images = [DEFAULT_IMAGE_URL];
@@ -173,7 +173,8 @@ export default function ProductDetailPage() {
           id: activeVariant.id, // Use variant ID for cart uniqueness
           name: `${product.name} (${Object.values(activeVariant.attributes).join(' - ')})`,
           price: activeVariant.price,
-          image: product.image, // Main product image
+          originalPrice: activeVariant.original_price || product.originalPrice,
+          image: activeVariant.images?.[0] || product.image,
           stock: activeVariant.stock, // Variant stock
         };
         // Add item multiple times based on quantity
@@ -199,7 +200,8 @@ export default function ProductDetailPage() {
             id: activeVariant.id,
             name: `${product.name} (${Object.values(activeVariant.attributes).join(' - ')})`,
             price: activeVariant.price,
-            image: product.image,
+            originalPrice: activeVariant.original_price || product.originalPrice,
+            image: activeVariant.images?.[0] || product.image,
             stock: activeVariant.stock,
           },
           quantity,
@@ -500,7 +502,7 @@ export default function ProductDetailPage() {
               {/* Warranty Info */}
               <div className="flex items-center gap-2 text-sm text-gray-600 bg-green-50 p-3 rounded-lg">
                 <Check className="w-5 h-5 text-green-600" />
-                <span>Bảo hành từ người bán: <strong className="text-green-700">12 tháng</strong></span>
+                <span>Bảo hành: <strong className="text-green-700">Theo hãng (nếu còn) hoặc 6 tháng tại Refurbest (còn tem niêm phong)</strong></span>
               </div>
 
               {/* Price */}
@@ -550,7 +552,7 @@ export default function ProductDetailPage() {
                   <Truck className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <div className="text-sm">
                     <p className="font-semibold text-gray-900">Giao hàng: 26 Tháng 11 - 1 Tháng 12</p>
-                    <p className="text-gray-600">Đổi trả miễn phí trong 30 ngày</p>
+                    <p className="text-gray-600">Đổi trả trong 7 ngày (nguyên vẹn, còn tem &amp; video mở hộp)</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -592,13 +594,13 @@ export default function ProductDetailPage() {
                   <div className="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
                     <Truck className="w-5 h-5 text-green-600" />
                   </div>
-                  <span>Đổi trả 30 ngày</span>
+                  <span>Đổi trả 7 ngày</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-700">
                   <div className="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
                     <Shield className="w-5 h-5 text-green-600" />
                   </div>
-                  <span>Bảo hành 12 tháng</span>
+                  <span>Bảo hành 6 tháng / Hãng</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-700">
                   <div className="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
@@ -611,7 +613,7 @@ export default function ProductDetailPage() {
               {/* Sale & Shipping Info */}
               <div className="pt-4 border-t border-gray-200 text-sm text-gray-600">
                 <p className="mb-1">
-                  <strong>Bán & vận chuyển:</strong> {product.brand || 'Becare Tech'} | Tất cả ưu đãi
+                  <strong>Bán &amp; vận chuyển:</strong> Công ty Tầm Nhìn Mới / Refurbest | Điểm tiếp nhận: 146 Nguyễn Văn Trỗi, Phường Phú Nhuận, Tp.Hồ Chí Minh
                 </p>
                 <p>
                   <strong>Giao hàng từ:</strong> Việt Nam
@@ -703,7 +705,7 @@ export default function ProductDetailPage() {
                 Cần tư vấn?
               </h2>
               <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-                Đội ngũ chuyên gia của chúng tôi sẵn sàng hỗ trợ bạn 24/7
+                Đội ngũ chuyên gia của chúng tôi sẵn sàng hỗ trợ bạn từ 07h30 – 22h00 hàng ngày
               </p>
             </motion.div>
 
@@ -720,10 +722,10 @@ export default function ProductDetailPage() {
                   <Phone className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">Hotline</h3>
-                <a href="tel:18002097" className="text-2xl font-bold text-green-600 hover:text-green-700 transition-colors block mb-3">
-                  1800 2097
+                <a href="tel:02888993889" className="text-2xl font-bold text-green-600 hover:text-green-700 transition-colors block mb-3">
+                  0288 8993 889
                 </a>
-                <p className="text-sm text-gray-600">24/7 miễn phí</p>
+                <p className="text-sm text-gray-600">Hỗ trợ 07h30 – 22h00</p>
               </motion.div>
 
               <motion.div
@@ -756,8 +758,8 @@ export default function ProductDetailPage() {
                   <Mail className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">Email</h3>
-                <a href="mailto:info@refurbest.vn" className="text-green-600 hover:text-green-700 font-semibold mb-3 block break-all">
-                  info@refurbest.vn
+                <a href="mailto:info@tnmgroup.vn" className="text-green-600 hover:text-green-700 font-semibold mb-3 block break-all">
+                  info@tnmgroup.vn
                 </a>
                 <p className="text-sm text-gray-600">Phản hồi trong 24h</p>
               </motion.div>

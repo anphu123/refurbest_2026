@@ -20,15 +20,15 @@ export const faqCategories: FAQCategory[] = [
     questions: [
       {
         q: "Thiết bị Refurbish là gì?",
-        a: "Là thiết bị chính hãng được tân trang lại (refurbished) bởi hãng hoặc đối tác uỷ quyền – được kiểm định kỹ, thay linh kiện nếu cần và đạt chuẩn chất lượng như máy mới. Nhiều máy vẫn còn bảo hành chính hãng, không phải hàng cũ thông thường."
+        a: "Là thiết bị công nghệ đã qua sử dụng (secondary devices) hoặc hàng trưng bày được Refurbest tuyển chọn, kiểm định minh bạch nguồn gốc, kiểm tra nghiêm ngặt hơn 20 điểm kỹ thuật, làm sạch và phân loại rõ ràng (Loại 1–5) kèm đầy đủ chứng từ và chính sách bảo hành chính quy."
       },
       {
         q: "Có khác gì hàng cũ thông thường không?",
-        a: "Có. Hàng refurbish là thiết bị được hãng kiểm tra, thay thế linh kiện chuẩn và thường còn bảo hành. Hàng cũ phổ thông là hàng qua tay người dùng, không có kiểm định hoặc bảo hành rõ ràng."
+        a: "Có. Hàng cũ trôi nổi thường không rõ nguồn gốc, thiếu kiểm định và bảo hành mơ hồ. Thiết bị tại Refurbest có nguồn gốc hợp pháp, được kiểm tra phần cứng/pin bài bản, công bố trung thực tình trạng thực tế, gửi ảnh thật đúng máy trước khi giao và có bảo hành rõ ràng."
       },
       {
         q: "Máy refurbish dùng có ổn định như máy mới không?",
-        a: "Có. Thiết bị được kiểm tra toàn diện, đảm bảo hoạt động mượt mà, bền bỉ."
+        a: "Thiết bị đủ điều kiện bán lẻ được kiểm tra toàn diện phần cứng, pin và chức năng nhằm đảm bảo hoạt động ổn định, đồng thời công bố rõ ngoại hình và phần trăm pin thực tế để bạn lựa chọn."
       },
       {
         q: "Pin còn bao nhiêu %?",
@@ -48,7 +48,7 @@ export const faqCategories: FAQCategory[] = [
       },
       {
         q: "Còn bảo hành chính hãng thì sao?",
-        a: "Chúng tôi bảo hành phần còn lại sau khi hết hạn bảo hành hãng, tổng thời gian đủ 12 tháng."
+        a: "Nếu sản phẩm còn thời hạn bảo hành chính hãng thì bảo hành theo chính sách của hãng. Nếu hết thời hạn bảo hành chính hãng thì Refurbest bảo hành trong vòng 6 tháng với điều kiện máy còn nguyên tem niêm phong, không bị mất tem."
       },
       {
         q: "Có bị dính iCloud/FRP không?",
@@ -67,11 +67,11 @@ export const faqCategories: FAQCategory[] = [
     questions: [
       {
         q: "Làm sao để đặt hàng?",
-        a: "Chọn sản phẩm → chọn loại hàng → điền thông tin → nhận ảnh thật qua email → xác nhận giữ đơn trong 2 giờ."
+        a: "Chọn sản phẩm → chọn loại hàng → điền thông tin → nhận ảnh thật đúng máy qua email trong vòng 5 phút → xác nhận giữ đơn trong 2 giờ qua Zalo hoặc gọi điện (0288 8993 889)."
       },
       {
         q: "Bao lâu nhận được ảnh thật?",
-        a: "Trong vòng 5 phút sau khi đặt đơn."
+        a: "Refurbest cam kết gửi ảnh thật đúng máy qua email trong vòng 5 phút sau khi đặt đơn."
       },
       {
         q: "Không ưng ảnh thật thì sao?",
@@ -79,11 +79,11 @@ export const faqCategories: FAQCategory[] = [
       },
       {
         q: "Giữ máy rồi thanh toán sau được không?",
-        a: "Có. Sau khi xác nhận giữ máy qua email hoặc web, chúng tôi mới tiến hành giao hàng."
+        a: "Có. Sau khi bạn xác nhận giữ máy trong 2 giờ qua Zalo hoặc gọi điện, chúng tôi mới tiến hành giao hàng."
       },
       {
         q: "Có showroom không?",
-        a: "Có. Bạn có thể đặt online và đến showroom lấy máy."
+        a: "Có. Showroom Công ty Tầm Nhìn Mới / Refurbest — điểm tiếp nhận tại 146 Nguyễn Văn Trỗi, Phường Phú Nhuận, Tp.Hồ Chí Minh. Bạn có thể đặt online và đến nhận máy trực tiếp."
       }
     ]
   },
@@ -110,7 +110,7 @@ export const faqCategories: FAQCategory[] = [
       },
       {
         q: "Có tính phí giao hàng không?",
-        a: "Miễn phí với đơn từ 5 triệu. Dưới đó phí từ 30–50K tuỳ khu vực."
+        a: "Phí vận chuyển được tính theo biểu phí thực tế của đơn vị vận chuyển dựa trên địa chỉ giao nhận, khối lượng và phương thức vận chuyển."
       }
     ]
   },
@@ -120,12 +120,12 @@ export const faqCategories: FAQCategory[] = [
     color: "orange",
     questions: [
       {
-        q: "Tất cả đều được bảo hành 12 tháng?",
-        a: "Đúng. Bao gồm cả phần còn lại sau bảo hành hãng."
+        q: "Chính sách bảo hành tại Refurbest như thế nào?",
+        a: "Nếu sản phẩm còn thời hạn bảo hành chính hãng thì bảo hành theo chính hãng. Nếu đã hết bảo hành chính hãng, Refurbest bảo hành trong vòng 6 tháng với điều kiện còn nguyên tem niêm phong, không bị mất tem."
       },
       {
         q: "Lỗi có được đổi máy khác không?",
-        a: "Có, trong 30 ngày nếu lỗi kỹ thuật. Sau đó sẽ sửa theo bảo hành."
+        a: "Có, đổi trả trong vòng 7 ngày kể từ ngày nhận hàng với điều kiện máy còn nguyên vẹn, còn nguyên tem niêm phong và có video mở hộp/khui hàng đối với tất cả thiết bị nhận về."
       },
       {
         q: "Bảo hành mất bao lâu?",
@@ -133,7 +133,7 @@ export const faqCategories: FAQCategory[] = [
       },
       {
         q: "Có hỗ trợ kỹ thuật online không?",
-        a: "Có qua Zalo, điện thoại và email 24/7."
+        a: "Có qua Zalo, điện thoại (0288 8993 889) và email (info@tnmgroup.vn) trong khung giờ 07h30 – 22h00 hàng ngày."
       },
       {
         q: "Hết bảo hành rồi thì sao?",

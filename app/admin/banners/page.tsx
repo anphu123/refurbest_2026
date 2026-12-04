@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Edit, Trash2, X, ChevronUp, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import Toast from "@/components/Toast";
 import { uploadToImgbb } from "@/lib/imgbb";
 
@@ -42,8 +42,8 @@ export default function BannersPage() {
   const fetchBanners = async () => {
     try {
       setLoading(true);
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from("banners")
         .select("*")
         .order("order_index", { ascending: true })
@@ -90,9 +90,9 @@ export default function BannersPage() {
     }
     try {
       setSaving(true);
-      const supabase = createClient();
+      const database = createClient();
       if (isEdit && editingId) {
-        const { error } = await supabase
+        const { error } = await database
           .from("banners")
           .update({
             title: form.title || null,
@@ -106,7 +106,7 @@ export default function BannersPage() {
         setToast({ message: "Cập nhật slide thành công", type: "success" });
       } else {
         const id = "bn_" + Date.now();
-        const { error } = await supabase.from("banners").insert({
+        const { error } = await database.from("banners").insert({
           id,
           title: form.title || null,
           image: form.image,
@@ -129,8 +129,8 @@ export default function BannersPage() {
   const remove = async (id: string) => {
     if (!confirm("Xóa slide này?")) return;
     try {
-      const supabase = createClient();
-      const { error } = await supabase.from("banners").delete().eq("id", id);
+      const database = createClient();
+      const { error } = await database.from("banners").delete().eq("id", id);
       if (error) throw error;
       setToast({ message: "Đã xóa", type: "success" });
       setBanners((prev) => prev.filter((b) => b.id !== id));
@@ -145,9 +145,9 @@ export default function BannersPage() {
     const a = banners[index];
     const b = banners[target];
     try {
-      const supabase = createClient();
-      await supabase.from("banners").update({ order_index: b.order_index }).eq("id", a.id);
-      await supabase.from("banners").update({ order_index: a.order_index }).eq("id", b.id);
+      const database = createClient();
+      await database.from("banners").update({ order_index: b.order_index }).eq("id", a.id);
+      await database.from("banners").update({ order_index: a.order_index }).eq("id", b.id);
       await fetchBanners();
     } catch (e: any) {
       setToast({ message: "Không đổi được thứ tự", type: "error" });

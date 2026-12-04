@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 
 
@@ -33,8 +33,8 @@ export default function BannerSlider() {
   useEffect(() => {
     const load = async () => {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('banners')
           .select('image_url:image, link_to:link_url')
           .eq('status', 'active')
@@ -66,13 +66,21 @@ export default function BannerSlider() {
   }, [isPaused, page, slides]);
 
   if (slides.length === 0) {
-    return <div className="relative h-[55vh] min-h-[450px] sm:h-[65vh] sm:min-h-[550px] md:h-[70vh] md:min-h-[600px] bg-gray-200 animate-pulse"></div>;
+    return (
+      <div
+        className="relative h-[min(760px,calc(100svh-150px))] min-h-[560px] max-h-[840px] overflow-hidden bg-[radial-gradient(ellipse_at_75%_42%,rgba(74,222,128,0.22),transparent_36%),linear-gradient(120deg,#102a24_0%,#174b3b_55%,#0d2822_100%)]"
+        aria-hidden="true"
+      >
+        <div className="absolute -right-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full border border-white/10 sm:right-[8%]" />
+        <div className="absolute -right-12 top-1/2 h-[20rem] w-[20rem] -translate-y-1/2 rounded-full border border-white/10 sm:right-[14%]" />
+      </div>
+    );
   }
 
   return (
     <section
       id="hero"
-      className="relative h-screen flex items-center justify-center overflow-hidden"
+      className="relative h-[min(760px,calc(100svh-150px))] min-h-[560px] max-h-[840px] flex items-center justify-center overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -94,7 +102,7 @@ export default function BannerSlider() {
           ) : (
             <Image src={slides[imageIndex].image_url} alt={`Banner slide ${imageIndex + 1}`} fill priority={imageIndex === 0} className="object-cover" />
           )}
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#08251d]/90 via-[#10392d]/60 to-[#122c25]/25" />
         </motion.div>
       </AnimatePresence>
 

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { CreditCard, Smartphone, Wallet, Building2, Shield, Lock, Banknote, QrCode, CheckCircle } from "lucide-react";
+import { LEGAL_ENTITY } from "@/data/legalPolicies";
 
 interface PaymentFormProps {
   paymentMethod: string;
@@ -13,10 +14,18 @@ export default function PaymentForm({ paymentMethod, onPaymentMethodChange }: Pa
     {
       id: "cod",
       name: "Thanh toán khi nhận hàng (COD)",
-      description: "Trả tiền mặt khi nhận được hàng. An toàn, tiện lợi.",
+      description: "Đồng kiểm ngoại hình & đúng mã máy trước khi thanh toán.",
       icon: Wallet,
       color: "bg-green-500",
       popular: true
+    },
+    {
+      id: "bank_transfer",
+      name: "Chuyển khoản ngân hàng (Vietcombank)",
+      description: "Chuyển khoản trực tiếp vào tài khoản chính thức của Công ty.",
+      icon: Building2,
+      color: "bg-emerald-600",
+      popular: false
     }
   ];
 
@@ -146,6 +155,27 @@ export default function PaymentForm({ paymentMethod, onPaymentMethodChange }: Pa
                     <span className="font-medium">Xác nhận tức thì</span>
                 </div>
                 </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Bank Transfer Info */}
+          {method.id === "bank_transfer" && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{
+                opacity: paymentMethod === method.id ? 1 : 0,
+                height: paymentMethod === method.id ? "auto" : 0
+              }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="mt-3 pt-3 border-t border-green-100 overflow-hidden"
+            >
+              <div className="bg-green-50 rounded-lg p-3 border border-green-200 text-xs text-gray-700 space-y-1">
+                <p className="font-semibold text-green-900">Thông tin tài khoản nhận thanh toán:</p>
+                <p>Chủ TK: <strong>{LEGAL_ENTITY.bankAccount.owner}</strong></p>
+                <p>Số TK: <strong className="text-green-700">{LEGAL_ENTITY.bankAccount.accountNumber}</strong></p>
+                <p>Ngân hàng: {LEGAL_ENTITY.bankAccount.bankName}</p>
+                <p className="text-gray-600 pt-1">Nội dung chuyển khoản: <em>Mã đơn hàng + Số điện thoại</em></p>
               </div>
             </motion.div>
           )}

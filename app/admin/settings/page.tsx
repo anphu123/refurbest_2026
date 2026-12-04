@@ -5,15 +5,15 @@ import { motion } from "framer-motion";
 import { Settings, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Toast from "@/components/Toast";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState({
     siteName: "Refurbest",
-    siteDescription: "Thiết bị tân trang chính hãng - Tiết kiệm thông minh, bảo hành 12 tháng",
-    email: "baohanh@refurbest.vn",
-    phone: "0288 993 889",
-    address: "",
+    siteDescription: "Thiết bị công nghệ đã qua sử dụng kiểm định minh bạch - Tiết kiệm thông minh, bảo hành theo hãng hoặc 6 tháng tại Refurbest",
+    email: "info@tnmgroup.vn",
+    phone: "0288 8993 889",
+    address: "146 Nguyễn Văn Trỗi, Phường Phú Nhuận, Tp.Hồ Chí Minh",
     facebookUrl: "",
     instagramUrl: "",
     youtubeUrl: "",
@@ -28,8 +28,8 @@ export default function SettingsPage() {
   useEffect(() => {
     const loadSettings = async () => {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('site_settings')
           .select('*')
           .single();
@@ -37,10 +37,10 @@ export default function SettingsPage() {
         if (!error && data) {
           setSettings({
             siteName: data.site_name || "Refurbest",
-            siteDescription: data.site_description || "Thiết bị tân trang chính hãng - Tiết kiệm thông minh, bảo hành 12 tháng",
-            email: data.email || "baohanh@refurbest.vn",
-            phone: data.phone || "0288 993 889",
-            address: data.address || "",
+            siteDescription: data.site_description || "Thiết bị công nghệ đã qua sử dụng kiểm định minh bạch - Tiết kiệm thông minh, bảo hành theo hãng hoặc 6 tháng tại Refurbest",
+            email: data.email || "info@tnmgroup.vn",
+            phone: data.phone || "0288 8993 889",
+            address: data.address || "146 Nguyễn Văn Trỗi, Phường Phú Nhuận, Tp.Hồ Chí Minh",
             facebookUrl: data.facebook_url || "",
             instagramUrl: data.instagram_url || "",
             youtubeUrl: data.youtube_url || "",
@@ -60,12 +60,12 @@ export default function SettingsPage() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const supabase = createClient();
+      const database = createClient();
       
       console.log('Saving settings:', settings);
       
       // First check if settings exist
-      const { data: existing, error: checkError } = await supabase
+      const { data: existing, error: checkError } = await database
         .from('site_settings')
         .select('id')
         .limit(1)
@@ -77,7 +77,7 @@ export default function SettingsPage() {
       if (existing) {
         // Update existing settings
         console.log('Updating settings with ID:', existing.id);
-        result = await supabase
+        result = await database
           .from('site_settings')
           .update({
             site_name: settings.siteName,
@@ -95,7 +95,7 @@ export default function SettingsPage() {
       } else {
         // Insert new settings
         console.log('Inserting new settings');
-        result = await supabase
+        result = await database
           .from('site_settings')
           .insert({
             site_name: settings.siteName,

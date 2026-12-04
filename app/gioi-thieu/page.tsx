@@ -141,11 +141,7 @@ export default function IntroPage() {
                     Định nghĩa
                   </h3>
                   <p className="text-xl text-gray-700 leading-relaxed">
-                    <strong className="text-green-600">Refurbish</strong> (tân trang) là thiết bị điện tử đã qua sử dụng, 
-                    được <strong>kiểm tra kỹ lưỡng, sửa chữa, thay thế linh kiện hư hỏng</strong> và 
-                    <strong> làm mới lại</strong> bởi nhà sản xuất hoặc đơn vị ủy quyền. 
-                    Thiết bị sau khi tân trang hoạt động <strong className="text-green-600">như mới</strong>, 
-                    đạt chuẩn chất lượng và thường đi kèm <strong>bảo hành chính thức</strong>.
+                    <strong className="text-green-600">Refurbish</strong> (tân trang) là thiết bị công nghệ đã qua sử dụng (secondary devices) hoặc hàng trưng bày được <strong>Refurbest tuyển chọn, kiểm định minh bạch nguồn gốc, kiểm tra nghiêm ngặt hơn 20 điểm kỹ thuật</strong>, làm sạch và phân loại rõ ràng theo tình trạng thực tế, kèm đầy đủ chứng từ và chính sách bảo hành chính quy.
                   </p>
                 </div>
 
@@ -164,19 +160,19 @@ export default function IntroPage() {
                           </li>
                           <li className="flex items-start gap-2">
                             <span className="text-green-600 mt-1">•</span>
-                            <span><strong>Thay thế linh kiện</strong> hư hỏng bằng linh kiện chính hãng</span>
+                            <span><strong>Thay thế linh kiện</strong> đạt chuẩn kỹ thuật và công bố minh bạch</span>
                           </li>
                           <li className="flex items-start gap-2">
                             <span className="text-green-600 mt-1">•</span>
-                            <span><strong>Có bảo hành rõ ràng</strong> (12 tháng tại Refurbest)</span>
+                            <span><strong>Bảo hành rõ ràng</strong>: theo hãng (nếu còn) hoặc 6 tháng tại Refurbest (còn tem niêm phong)</span>
                           </li>
                           <li className="flex items-start gap-2">
                             <span className="text-green-600 mt-1">•</span>
-                            <span><strong>Tiếp tục bảo hành</strong> của hãng (nếu còn) + Refurbest bảo hành phần còn lại</span>
+                            <span><strong>Gửi ảnh thật trong 5 phút</strong>, xác nhận trong 2 giờ qua Zalo/gọi điện</span>
                           </li>
                           <li className="flex items-start gap-2">
                             <span className="text-green-600 mt-1">•</span>
-                            <span><strong>Đảm bảo hoạt động ổn định</strong> như máy mới</span>
+                            <span><strong>Đổi trả trong 7 ngày</strong> (máy nguyên vẹn, còn tem niêm phong, có video mở hộp)</span>
                           </li>
                         </ul>
                       </div>
@@ -224,8 +220,8 @@ export default function IntroPage() {
                           <p className="text-gray-700">Tiết kiệm chi phí so với máy mới</p>
                         </div>
                         <div>
-                          <div className="text-3xl font-bold text-green-600 mb-1">12 tháng</div>
-                          <p className="text-gray-700">Bảo hành chính hãng</p>
+                          <div className="text-3xl font-bold text-green-600 mb-1">6 tháng</div>
+                          <p className="text-gray-700">Bảo hành Refurbest (hoặc theo hãng)</p>
                         </div>
                         <div>
                           <div className="text-3xl font-bold text-green-600 mb-1">100%</div>
@@ -373,7 +369,7 @@ export default function IntroPage() {
                   <Heart className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-green-600 transition-colors">Bảo hành, đổi trả rõ ràng</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">Tất cả thiết bị đều được bảo hành 12 tháng. Nếu máy còn bảo hành của hãng sản xuất (ví dụ 4 tháng), trong thời gian đó bạn sẽ được bảo hành trực tiếp tại hãng. Sau thời gian này, Refurbest sẽ tiếp tục bảo hành trong phần thời gian còn lại (ví dụ 8 tháng). Đổi trả trong 30 ngày nếu lỗi kỹ thuật.</p>
+                <p className="text-gray-600 text-sm leading-relaxed">Nếu sản phẩm còn thời hạn bảo hành chính hãng thì bảo hành theo chính hãng; nếu đã hết bảo hành hãng, Refurbest bảo hành trong vòng 6 tháng (điều kiện còn nguyên tem niêm phong). Đổi trả trong 7 ngày nếu máy còn nguyên vẹn, còn tem niêm phong và có video mở hộp/khui hàng.</p>
               </div>
 
               <div className="bg-gradient-to-br from-green-50 to-green-50 rounded-2xl p-6 border border-green-200 hover:border-green-400 hover:shadow-xl transition-all duration-300 cursor-pointer group w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
@@ -417,11 +413,11 @@ export default function IntroPage() {
                 },
                 {
                   title: "Bảo hành rõ ràng – Đổi trả minh bạch",
-                  description: "Tất cả sản phẩm đều được bảo hành 12 tháng, hỗ trợ đổi trả trong 30 ngày nếu có lỗi kỹ thuật. Nếu thiết bị vẫn còn bảo hành từ nhà sản xuất, bạn sẽ được ưu tiên bảo hành tại hãng trước."
+                  description: "Sản phẩm còn bảo hành chính hãng được bảo hành theo hãng; hết bảo hành hãng được Refurbest bảo hành 6 tháng (điều kiện còn tem niêm phong). Đổi trả trong 7 ngày với máy còn nguyên vẹn, còn tem niêm phong và có video mở hộp."
                 },
                 {
-                  title: "Dịch vụ kỹ thuật chuyên nghiệp – Hỗ trợ 24/7",
-                  description: "Đội ngũ kỹ thuật Refurbest luôn sẵn sàng hỗ trợ từ xa hoặc trực tiếp, xử lý các vấn đề phát sinh nhanh chóng – với thái độ tận tâm, minh bạch như phục vụ người thân."
+                  title: "Dịch vụ kỹ thuật chuyên nghiệp – Hỗ trợ 07h30 – 22h00",
+                  description: "Đội ngũ kỹ thuật Refurbest luôn sẵn sàng hỗ trợ từ xa hoặc trực tiếp từ 07h30 đến 22h00 hàng ngày, xử lý các vấn đề phát sinh nhanh chóng – với thái độ tận tâm, minh bạch."
                 },
                 {
                   title: "Hài lòng là ưu tiên số 1",
@@ -480,9 +476,10 @@ export default function IntroPage() {
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900">SHOWROOM</h3>
                 </div>
-                <p className="text-gray-700 leading-relaxed">
-                  Địa chỉ showroom sẽ được cập nhật sớm.<br />
-                  Hiện tại hỗ trợ giao hàng toàn quốc.
+                <p className="text-gray-700 leading-relaxed font-medium">
+                  Công ty Tầm Nhìn Mới / Refurbest<br />
+                  Điểm tiếp nhận: 146 Nguyễn Văn Trỗi, Phường Phú Nhuận, Tp.Hồ Chí Minh<br />
+                  <span className="text-sm font-normal text-gray-600">Hỗ trợ giao hàng toàn quốc (07h30 – 22h00).</span>
                 </p>
               </div>
             </div>

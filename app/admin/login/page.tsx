@@ -10,7 +10,7 @@ export default function AdminLoginPage() {
 
   useEffect(() => {
     // Redirect to admin dashboard if already logged in as admin
-    if (user && user.email === 'admin@refurbest.vn') {
+    if (user && user.email === 'info@tnmgroup.vn') {
       router.push('/admin/dashboard');
       return;
     }

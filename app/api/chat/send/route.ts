@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/database/admin';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 export async function POST(request: NextRequest) {
@@ -14,10 +14,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const supabase = createAdminClient();
+    const database = createAdminClient();
 
     // 1. Get AI settings
-    const { data: settings, error: settingsError } = await supabase
+    const { data: settings, error: settingsError } = await database
       .from('ai_settings')
       .select('*')
       .limit(1)
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
     // 4. Check if agent is currently chatting (check last 5 minutes)
     const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
     
-    const { data: session } = await supabase
+    const { data: session } = await database
       .from('chat_sessions')
       .select('*')
       .eq('session_id', sessionId)
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
     // 5. Get or create chat session
     let chatSession = session;
     if (!chatSession) {
-      const { data: newSession, error: sessionError } = await supabase
+      const { data: newSession, error: sessionError } = await database
         .from('chat_sessions')
         .insert({
           session_id: sessionId,
@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 7. Get recent chat history for context
-    const { data: chatHistory } = await supabase
+    const { data: chatHistory } = await database
       .from('ai_chat_history')
       .select('message, response')
       .eq('session_id', sessionId)
@@ -175,7 +175,7 @@ Hãy trả lời ngắn gọn, thân thiện và hữu ích.`;
     const latency = Date.now() - startTime;
 
     // 9. Save to chat history
-    const { error: historyError } = await supabase
+    const { error: historyError } = await database
       .from('ai_chat_history')
       .insert({
         session_id: sessionId,

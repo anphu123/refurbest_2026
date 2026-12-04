@@ -62,7 +62,7 @@ export default function LoginModal({ isOpen, onClose, showMessage = false, initi
 
     if (result.success) {
       // Check if user is admin and redirect to admin dashboard
-      const isAdmin = email === 'admin@refurbest.vn' || email.toLowerCase() === 'admin@refurbest.vn';
+      const isAdmin = email === 'info@tnmgroup.vn' || email.toLowerCase() === 'info@tnmgroup.vn';
       
       onClose();
       setEmail("");

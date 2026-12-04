@@ -15,7 +15,7 @@ import { Phone, MessageCircle, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 interface SiteSettings {
   hero_badge: string;
@@ -43,8 +43,8 @@ export default function HomePage() {
   // Fetch settings from database
   useEffect(() => {
     const fetchSettings = async () => {
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from("site_settings")
         .select("hero_badge, hero_headlines, hero_descriptions, stats_products, stats_customers, stats_rating, stats_satisfaction, phone, email")
         .single();
@@ -60,21 +60,21 @@ export default function HomePage() {
   // Use settings from database or fallback to defaults
   const headlines = settings?.hero_headlines || [
     "Công nghệ chất lượng\nGiá trị bền vững",
-    "Tiết kiệm thông minh\nBảo hành 12 tháng",
+    "Tiết kiệm thông minh\nBảo hành minh bạch",
     "iPhone, Samsung, Laptop\nĐồng hồ, Tai nghe",
     "Thiết bị tân trang\nĐáng tin cậy"
   ];
 
   const descriptions = settings?.hero_descriptions || [
-    "Thiết bị công nghệ 'như mới' với mức giá hợp lý. Tiết kiệm đến 50% mà vẫn đảm bảo chất lượng và trải nghiệm đáng tin cậy.",
-    "Mỗi thiết bị được kiểm định kỹ lưỡng theo quy trình chuẩn. Bảo hành 12 tháng, đổi trả trong 30 ngày nếu lỗi kỹ thuật.",
+    "Thiết bị công nghệ đã qua sử dụng kiểm định hơn 20 điểm minh bạch. Tiết kiệm đến 50% với nguồn gốc rõ ràng và chứng từ đầy đủ.",
+    "Mỗi thiết bị được kiểm định kỹ lưỡng theo quy trình 6 giai đoạn. Bảo hành theo hãng (nếu còn) hoặc 6 tháng tại Refurbest (còn tem niêm phong), đổi trả 7 ngày.",
     "Đa dạng sản phẩm: iPhone, Samsung, Laptop, Tablet, Đồng hồ thông minh, Tai nghe & loa. Phù hợp với mọi nhu cầu.",
     "Chọn thiết bị tân trang là bạn đang góp phần giảm rác thải điện tử, tiết kiệm tài nguyên và bảo vệ môi trường."
   ];
 
   const heroBadge = settings?.hero_badge || "THIẾT BỊ TÂN TRANG CHẤT LƯỢNG";
-  const phoneNumber = settings?.phone || "1800 2097";
-  const email = settings?.email || "info@refurbest.vn";
+  const phoneNumber = settings?.phone || "0288 8993 889";
+  const email = settings?.email || "info@tnmgroup.vn";
 
   // Change text every 6 seconds with smooth fade transition
   useEffect(() => {
@@ -224,36 +224,21 @@ export default function HomePage() {
                           });
                         }
                       }}
-                      whileHover={{ scale: 1.08, y: -3 }}
-                      whileTap={{ scale: 0.92 }}
-                      transition={{ duration: 0.2, ease: "easeInOut" }}
-                      className="bg-gradient-to-r from-green-400 to-green-500 text-white px-5 py-2.5 sm:px-8 sm:py-3 md:px-10 md:py-4 rounded-lg sm:rounded-xl text-sm sm:text-base md:text-lg font-bold hover:from-green-500 hover:to-green-600 transition-all duration-200 shadow-xl hover:shadow-2xl text-center"
+                      whileHover={{ scale: 1.02, y: -1 }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.15, ease: "easeOut" }}
+                      className="bg-green-600 text-white px-5 py-2.5 sm:px-8 sm:py-3 md:px-10 md:py-4 rounded-lg sm:rounded-xl text-sm sm:text-base md:text-lg font-bold hover:bg-green-700 transition-colors duration-200 shadow-lg text-center"
                     >
-                      <motion.span
-                        animate={{ x: [0, 3, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity }}
-                      >
-                        Khám phá ngay →
-                      </motion.span>
+                      <span>Khám phá ngay →</span>
                     </motion.a>
                     <motion.a
                       href={`tel:${phoneNumber.replace(/\s/g, '')}`}
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      transition={{ duration: 0.2, ease: "easeInOut" }}
-                      className="bg-white/15 backdrop-blur-sm border-2 border-white/40 text-white px-5 py-2.5 sm:px-8 sm:py-3 md:px-10 md:py-4 rounded-lg sm:rounded-xl text-sm sm:text-base md:text-lg font-bold hover:bg-white/30 hover:border-white/60 transition-all duration-200 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
+                      whileHover={{ scale: 1.02, y: -1 }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.15, ease: "easeOut" }}
+                      className="bg-white/15 backdrop-blur-sm border-2 border-white/40 text-white px-5 py-2.5 sm:px-8 sm:py-3 md:px-10 md:py-4 rounded-lg sm:rounded-xl text-sm sm:text-base md:text-lg font-bold hover:bg-white/25 hover:border-white/60 transition-colors duration-200 flex items-center justify-center gap-2 shadow-lg"
                     >
-                      <motion.div
-                        animate={{ rotate: [0, -15, 15, -15, 15, 0] }}
-                        transition={{
-                          duration: 0.6,
-                          repeat: Infinity,
-                          repeatDelay: 2,
-                          ease: "easeInOut"
-                        }}
-                      >
-                        <Phone className="w-4 h-4 md:w-5 md:h-5" />
-                      </motion.div>
+                      <Phone className="w-4 h-4 md:w-5 md:h-5" />
                       {phoneNumber}
                     </motion.a>
                   </div>
@@ -368,7 +353,7 @@ export default function HomePage() {
                 Cần tư vấn?
               </h2>
               <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-                Đội ngũ chuyên gia của chúng tôi sẵn sàng hỗ trợ bạn 24/7
+                Đội ngũ chuyên gia của chúng tôi sẵn sàng hỗ trợ bạn từ 07h30 – 22h00 hàng ngày
               </p>
             </motion.div>
 
@@ -389,7 +374,7 @@ export default function HomePage() {
                 <a href={`tel:${phoneNumber.replace(/\s/g, '')}`} className="text-2xl font-bold text-green-600 hover:text-green-700 transition-colors block mb-3">
                   {phoneNumber}
                 </a>
-                <p className="text-sm text-gray-600">24/7 miễn phí</p>
+                <p className="text-sm text-gray-600">Hỗ trợ 07h30 – 22h00</p>
               </motion.div>
 
               {/* Chat */}

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Send, ThumbsUp, User as UserIcon, MessageCircle } from "lucide-react";
 import { useAuthStore } from "@/lib/stores/auth";
 import LoginModal from "@/components/LoginModal";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 export default function UserQA() {
   const [question, setQuestion] = useState("");
@@ -17,8 +17,8 @@ export default function UserQA() {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const supabase = createClient();
-        const { data } = await supabase
+        const database = createClient();
+        const { data } = await database
           .from("questions")
           .select("id, name, content, created_at, answer_text, answered_at")
           .order("created_at", { ascending: false })
@@ -51,9 +51,9 @@ export default function UserQA() {
     }
     const content = question.trim();
     if (!content) return;
-    const supabase = createClient();
+    const database = createClient();
     const name = user.name || (user.email ? user.email.split("@")[0] : "");
-    const { data, error } = await supabase
+    const { data, error } = await database
       .from("questions")
       .insert({ user_id: user.id, name, content })
       .select("id, name, content, created_at")
@@ -88,7 +88,7 @@ export default function UserQA() {
               <div className="flex-1 min-w-0">
                 <h3 className="font-bold text-base sm:text-lg mb-2 text-gray-900">Hãy đặt câu hỏi cho chúng tôi</h3>
                 <p className="text-xs sm:text-sm text-gray-600 mb-4">
-                  Điện Thoại Vui sẽ phản hồi trong vòng 1 giờ. Nếu Quý khách gửi câu hỏi sau 22h, chúng tôi sẽ trả lời vào sáng hôm sau.
+                  Refurbest sẽ phản hồi trong vòng 1 giờ. Nếu Quý khách gửi câu hỏi sau 22h, chúng tôi sẽ trả lời vào sáng hôm sau.
                   <br className="hidden sm:block" />
                   <span className="sm:inline"> </span>Thông tin có thể thay đổi theo thời gian, vui lòng đặt câu hỏi để nhận được cập nhật mới nhất!
                 </p>

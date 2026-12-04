@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Search, Edit, Trash2, X, Newspaper, Eye, Calendar, User, Bold, Italic, Link, Image, List, Heading1, Heading2, Heading3, Type, AlignLeft, AlignCenter, AlignRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import Toast from "@/components/Toast";
 import { useAuthStore } from "@/lib/stores/auth";
 import ReactMarkdown from 'react-markdown';
@@ -201,8 +201,8 @@ export default function NewsPage() {
   const fetchNews = async () => {
     try {
       setLoading(true);
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from('news')
         .select('*')
         .order('created_at', { ascending: false });
@@ -273,7 +273,7 @@ export default function NewsPage() {
     }
 
     try {
-      const supabase = createClient();
+      const database = createClient();
       const slug = formData.slug || generateSlug(formData.title);
       
       const newsData: any = {
@@ -296,7 +296,7 @@ export default function NewsPage() {
         newsData.published_at = formData.published_at || new Date().toISOString();
       }
 
-      const { data, error } = await supabase
+      const { data, error } = await database
         .from('news')
         .insert(newsData)
         .select()
@@ -362,7 +362,7 @@ export default function NewsPage() {
 
     try {
       setIsUpdating(true);
-      const supabase = createClient();
+      const database = createClient();
       const slug = formData.slug || generateSlug(formData.title);
 
       const newsData: any = {
@@ -384,7 +384,7 @@ export default function NewsPage() {
         newsData.published_at = formData.published_at || new Date().toISOString();
       }
 
-      const { error } = await supabase
+      const { error } = await database
         .from('news')
         .update(newsData)
         .eq('id', editingNewsId);
@@ -410,8 +410,8 @@ export default function NewsPage() {
 
     try {
       setDeletingIds(prev => new Set(prev).add(newsId));
-      const supabase = createClient();
-      const { error } = await supabase
+      const database = createClient();
+      const { error } = await database
         .from('news')
         .delete()
         .eq('id', newsId);

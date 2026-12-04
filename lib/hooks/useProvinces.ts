@@ -1,4 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import {
+  FALLBACK_PROVINCES,
+  getFallbackDistricts,
+  getFallbackWards,
+} from '@/data/vnProvincesFallback';
 
 interface Province {
   code: string;
@@ -106,16 +111,21 @@ export function useProvinces(): UseProvincesReturn {
       } catch (err: any) {
         if (err.name === 'AbortError') return;
         if (mounted) {
-          setError(err instanceof Error ? err.message : 'Không thể tải danh sách tỉnh thành');
+          let loadedFromCache = false;
           try {
             const cached = localStorage.getItem('vn_provinces_cache');
             if (cached) {
               const cachedData = JSON.parse(cached);
               if (cachedData && Array.isArray(cachedData) && cachedData.length > 0) {
                 setProvinces(cachedData);
+                loadedFromCache = true;
               }
             }
           } catch {}
+          if (!loadedFromCache) {
+            setProvinces(FALLBACK_PROVINCES);
+          }
+          setError(null);
         }
       } finally {
         if (mounted) {
@@ -174,8 +184,9 @@ export function useProvinces(): UseProvincesReturn {
       setWards([]);
     } catch (err: any) {
       if (err.name === 'AbortError') return;
-      setError(err instanceof Error ? err.message : 'Không thể tải danh sách quận/huyện');
-      setDistricts([]);
+      setDistricts(getFallbackDistricts(provinceCode));
+      setWards([]);
+      setError(null);
     } finally {
       setLoading(false);
     }
@@ -223,8 +234,8 @@ export function useProvinces(): UseProvincesReturn {
       setWards(wardsData);
     } catch (err: any) {
       if (err.name === 'AbortError') return;
-      setError(err instanceof Error ? err.message : 'Không thể tải danh sách phường/xã');
-      setWards([]);
+      setWards(getFallbackWards(districtCode));
+      setError(null);
     } finally {
       setLoading(false);
     }

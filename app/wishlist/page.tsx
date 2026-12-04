@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Botchat from "@/components/Botchat";
 import ProductCard from "@/components/ProductCard";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { Product } from "@/types";
 import { Heart, ShoppingBag } from "lucide-react";
 import { motion } from "framer-motion";
@@ -37,8 +37,8 @@ export default function WishlistPage() {
 
       try {
         setLoading(true);
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('products')
           .select('*')
           .in('id', wishlistIds)

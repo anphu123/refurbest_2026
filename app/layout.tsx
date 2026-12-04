@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Refurbest - Thiết bị Refurbish chính hãng, Giá tốt nhất",
-  description: "Refurbest - Chuyên cung cấp thiết bị Refurbish chính hãng, công nghệ tiên tiến. iPhone, Samsung, Xiaomi, Oppo với giá tốt nhất. Bảo hành chính hãng, giao hàng toàn quốc.",
+  title: "Refurbest - Thiết bị công nghệ đã qua sử dụng kiểm định minh bạch",
+  description: "Refurbest - Nền tảng thiết bị công nghệ đã qua sử dụng kiểm định minh bạch nguồn gốc, kiểm tra hơn 20 điểm kỹ thuật, bảo hành theo hãng hoặc 6 tháng tại Refurbest, giao hàng toàn quốc.",
   icons: {
     icon: "/Refurbest.png",
     shortcut: "/Refurbest.png",

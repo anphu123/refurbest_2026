@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient } from '@/lib/database/admin';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,24 +30,10 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // DÙNG SERVICE_ROLE_KEY để bypass RLS (API routes không có user session)
-    // Admin page: dùng ANON_KEY VÌ user đã đăng nhập
-    // Check API: dùng SERVICE_ROLE_KEY để bypass RLS vì không có user session
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    
-    console.log('🔌 Check API - Supabase Config:', {
-      url: supabaseUrl,
-      hasServiceKey: !!serviceKey,
-      serviceKeyPrefix: serviceKey?.substring(0, 20) + '...',
-    });
-    
-    const supabase = createAdminClient();
-    
-    console.log('🔌 Check API - Using SERVICE_ROLE_KEY to bypass RLS (no user session in API route)');
+    const database = createAdminClient();
 
     // QUERY GIỐNG HỆT ADMIN PAGE - Query tất cả orders rồi filter (như admin page)
-    // Admin page: supabase.from("orders").select("*").order("created_at", { ascending: false })
+    // Admin page: database.from("orders").select("*").order("created_at", { ascending: false })
     // Check API: Query tất cả orders, sau đó filter theo order_number (giống admin page filter)
     const orderNumber = rawCode.trim();
     
@@ -57,7 +43,7 @@ export async function GET(request: NextRequest) {
     });
 
     // Query TẤT CẢ orders (giống hệt admin page)
-    const { data: allOrders, error } = await supabase
+    const { data: allOrders, error } = await database
       .from('orders')
       .select('*')
       .order('created_at', { ascending: false });
@@ -103,7 +89,7 @@ export async function GET(request: NextRequest) {
     
     // Test direct query by order_number (VERIFIED WORKING in local script)
     console.log('🔍 Check API - Testing DIRECT query by order_number...');
-    const { data: directQuery, error: directError } = await supabase
+    const { data: directQuery, error: directError } = await database
       .from('orders')
       .select('*')
       .eq('order_number', orderNumber)
@@ -190,7 +176,7 @@ export async function GET(request: NextRequest) {
             orderNumber,
             totalOrders: allOrders?.length || 0,
             found: 0,
-            message: 'Order not found in Supabase',
+            message: 'Order not found in the database',
             sampleOrderNumbers: allOrders?.slice(0, 5).map(o => o.order_number) || [],
           },
         },
@@ -229,7 +215,7 @@ export async function GET(request: NextRequest) {
         success: true,
         isPaid,
         order: order, // Trả về order giống admin page
-        payment_status: order.payment_status, // payment_status từ Supabase
+        payment_status: order.payment_status,
         debug: {
           orderNumber,
           order_number: order.order_number,

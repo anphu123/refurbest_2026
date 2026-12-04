@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import React from "react";
 import { ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 interface CategorySectionProps {
   title: string;
@@ -19,8 +19,8 @@ export default function CategorySection({ title, categoryIds, onCategoryClick }:
   useEffect(() => {
     const loadCategories = async () => {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('categories')
           .select('*')
           .order('name');

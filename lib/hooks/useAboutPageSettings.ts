@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 interface AboutPageSettings {
   id: string;
@@ -21,7 +21,7 @@ interface AboutPageSettings {
 export function useAboutPageSettings() {
   const [settings, setSettings] = useState<AboutPageSettings | null>(null);
   const [loading, setLoading] = useState(true);
-  const supabase = createClient();
+  const database = createClient();
 
   useEffect(() => {
     fetchSettings();
@@ -29,7 +29,7 @@ export function useAboutPageSettings() {
 
   const fetchSettings = async () => {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await database
         .from("about_page_settings")
         .select("*")
         .single();

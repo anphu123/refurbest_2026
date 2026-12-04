@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Search, Edit, Trash2, Eye, X, DollarSign, Package, Tag, UploadCloud, GripVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { formatPrice } from "@/lib/utils";
 import Image from "next/image";
 import Toast from "@/components/Toast";
@@ -49,8 +49,8 @@ export default function ProductsPage() {
 
   const fetchProducts = async () => {
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from('products')
         .select('*, variants:product_variants(*)')
         .order('created_at', { ascending: false });
@@ -69,8 +69,8 @@ export default function ProductsPage() {
 
   const fetchCategories = async () => {
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from('categories')
         .select('*')
         .order('name', { ascending: true });
@@ -174,7 +174,7 @@ export default function ProductsPage() {
 
     try {
       setSaving(true);
-      const supabase = createClient();
+      const database = createClient();
       const isNewProduct = !isEditMode || !editingProductId;
       const productId = isNewProduct
         ? formData.name.toLowerCase().replace(/\s+/g, '-') + '-' + Date.now()
@@ -195,12 +195,12 @@ export default function ProductsPage() {
 
       console.log('💾 Saving product with images:', productData.images);
 
-      const { error: productError } = await supabase.from('products').upsert(productData);
+      const { error: productError } = await database.from('products').upsert(productData);
       if (productError) throw productError;
 
       // 2. Delete old variants if in edit mode
       if (isEditMode && editingProductId) {
-        const { error: deleteError } = await supabase.from('product_variants').delete().eq('product_id', editingProductId);
+        const { error: deleteError } = await database.from('product_variants').delete().eq('product_id', editingProductId);
         if (deleteError) {
           // Log the error but proceed, as we are inserting new ones anyway
           console.error('Error deleting old variants, but proceeding:', deleteError);
@@ -219,7 +219,7 @@ export default function ProductsPage() {
       }));
 
       if (variantsData.length > 0) {
-        const { error: variantsError } = await supabase.from('product_variants').insert(variantsData);
+        const { error: variantsError } = await database.from('product_variants').insert(variantsData);
         if (variantsError) throw variantsError;
       }
 
@@ -253,8 +253,8 @@ export default function ProductsPage() {
     setIsEditMode(true);
     setEditingProductId(product.id);
 
-    const supabase = createClient();
-    const { data: variants, error } = await supabase
+    const database = createClient();
+    const { data: variants, error } = await database
       .from('product_variants')
       .select('*')
       .eq('product_id', product.id);
@@ -284,8 +284,8 @@ export default function ProductsPage() {
 
     try {
       setDeletingIds(prev => new Set(prev).add(productId));
-      const supabase = createClient();
-      const { error } = await supabase
+      const database = createClient();
+      const { error } = await database
         .from('products')
         .delete()
         .eq('id', productId);

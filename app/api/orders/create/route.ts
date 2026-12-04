@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/database/server';
 
 export async function POST(request: Request) {
   try {
-    const supabase = await createClient();
+    const database = await createClient();
     const body = await request.json();
     
     const {
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     } = body;
 
     // Get current user
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    const { data: { user }, error: authError } = await database.auth.getUser();
     if (authError || !user) {
       return NextResponse.json(
         { error: 'Unauthorized' },
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     const orderNumber = `RF${sixDigits}`;
 
     // Create order
-    const { data: order, error: orderError } = await supabase
+    const { data: order, error: orderError } = await database
       .from('orders')
       .insert({
         user_id: user.id,
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
 
       console.log('Order items to insert:', JSON.stringify(orderItems, null, 2));
 
-      const { error: itemsError } = await supabase
+      const { error: itemsError } = await database
         .from('order_items')
         .insert(orderItems);
 
@@ -110,7 +110,7 @@ export async function POST(request: Request) {
         console.error('Error creating order items:', itemsError);
         console.error('Order items data:', orderItems);
         // Rollback order if items fail
-        await supabase.from('orders').delete().eq('id', order.id);
+        await database.from('orders').delete().eq('id', order.id);
         return NextResponse.json(
           { error: 'Failed to create order items', details: itemsError.message },
           { status: 500 }

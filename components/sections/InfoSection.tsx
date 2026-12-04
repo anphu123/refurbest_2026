@@ -169,7 +169,7 @@ export default function InfoSection() {
 
                   <section id={slugify(tocItems[7])}>
                     <h3 className="text-xl font-bold mb-4 text-gray-900">Lưu ý khi mua và sử dụng điện thoại</h3>
-                    <p className="mb-4">Kiểm tra kỹ máy trước khi nhận, giữ lại hộp và hóa đơn để bảo hành. Cập nhật phần mềm thường xuyên và không cài đặt ứng dụng từ nguồn không rõ để đảm bảo an toàn.</p>
+                    <p className="mb-4">Kiểm tra kỹ máy trước khi nhận, quay video mở hộp/khui hàng khi nhận thiết bị và giữ nguyên tem niêm phong để đảm bảo quyền lợi đổi trả (7 ngày) và bảo hành (6 tháng tại Refurbest nếu hết bảo hành hãng). Cập nhật phần mềm thường xuyên và không cài đặt ứng dụng từ nguồn không rõ để đảm bảo an toàn.</p>
                   </section>
                 </motion.div>
               </div>

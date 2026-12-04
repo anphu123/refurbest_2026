@@ -15,7 +15,7 @@ import SearchBox from "@/components/SearchBox";
 
 
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showTopBanner, setShowTopBanner] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -315,13 +315,13 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 relative ${isScrolled ? 'shadow-xl' : 'shadow-medium'}`}
+      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-lg transition-shadow duration-300 relative ${isScrolled ? 'shadow-lg' : 'shadow-sm'}`}
       style={{ position: 'sticky', overflow: 'visible' }}
     >
       {/* Wrapper: banner + white header move together */}
       <div className={`transition-all duration-300 ease-in-out ${showTopBanner ? 'translate-y-0 mb-0' : '-translate-y-10 sm:-translate-y-11 -mb-10 sm:-mb-11'}`}>
         {/* Top Banner */}
-        <div className="gradient-primary text-white text-xs h-10 sm:h-11 flex items-center">
+        <div className="bg-[#163d30] text-white text-xs h-9 sm:h-10 flex items-center">
         <div className="container mx-auto px-4 flex justify-center gap-4 md:gap-8 flex-wrap">
           <span className="font-medium flex items-center gap-1.5 text-[10px] sm:text-xs"><Phone className="w-3 h-3 sm:w-4 sm:h-4" /> <span className="hidden sm:inline">Điện thoại </span>Chính hãng</span>
           <span className="font-medium flex items-center gap-1.5 text-[10px] sm:text-xs"><Truck className="w-3 h-3 sm:w-4 sm:h-4" /> Giao nhanh <span className="hidden sm:inline">2H - </span>Miễn phí</span>
@@ -338,6 +338,8 @@ export default function Header() {
             <button
               className="lg:hidden p-2 hover:bg-green-50 rounded-lg transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu"}
+              aria-expanded={mobileMenuOpen}
             >
               <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -424,7 +426,7 @@ export default function Header() {
                   <>
                     {/* Mobile: Icon only */}
                     <Link
-                      href={user.email === 'admin@refurbest.vn' ? '/admin/dashboard' : '/account'}
+                      href={user.email === 'info@tnmgroup.vn' ? '/admin/dashboard' : '/account'}
                       className="lg:hidden"
                     >
                       <Button
@@ -437,7 +439,7 @@ export default function Header() {
                     </Link>
                     {/* Desktop: Full buttons */}
                     <div className="hidden lg:flex items-center gap-2">
-                      <Link href={user.email === 'admin@refurbest.vn' ? '/admin/dashboard' : '/account'}>
+                      <Link href={user.email === 'info@tnmgroup.vn' ? '/admin/dashboard' : '/account'}>
                         <Button
                           variant="outline"
                           className="text-sm hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-400 transition-colors duration-300"
@@ -515,7 +517,7 @@ export default function Header() {
       </div>
 
       {/* Navigation - Mobile Optimized with Toggle */}
-      <div className={`bg-green-50/80 backdrop-blur-sm transition-all duration-300 overflow-hidden ${
+      <div className={`bg-white/95 backdrop-blur-sm border-t border-slate-100 transition-all duration-300 overflow-hidden ${
         mobileMenuOpen ? 'max-h-96' : 'max-h-0 lg:max-h-96'
       }`}>
         <div className="container mx-auto px-2 sm:px-4">

@@ -48,7 +48,7 @@ export default function QuyTrinhTanTrangPage() {
     {
       icon: "Truck",
       title: "6. Sẵn sàng giao hàng",
-      description: "Thiết bị đã sẵn sàng để giao đến tay khách hàng. Kèm theo bảo hành 12 tháng và chính sách đổi trả 30 ngày."
+      description: "Thiết bị đã sẵn sàng để giao đến tay khách hàng. Kèm theo bảo hành theo hãng (nếu còn) hoặc 6 tháng tại Refurbest (còn tem niêm phong) và chính sách đổi trả 7 ngày."
     }
   ];
 
@@ -174,7 +174,7 @@ export default function QuyTrinhTanTrangPage() {
                 {settings?.commitment_description || "Mỗi thiết bị được kiểm tra theo quy trình chuẩn – từ phần cứng đến phần mềm, đảm bảo hoạt động ổn định và bền bỉ"}
               </p>
               <div className="flex flex-wrap justify-center gap-6 text-lg">
-                {(settings?.commitment_items || ["Bảo hành 12 tháng", "Đổi trả 30 ngày", "Hỗ trợ 24/7"]).map((item, index) => (
+                {(settings?.commitment_items || ["Bảo hành 6 tháng / Hãng", "Đổi trả 7 ngày", "Hỗ trợ 07h30 – 22h00"]).map((item, index) => (
                   <div key={index} className="flex items-center gap-2">
                     <CheckCircle className="w-6 h-6" />
                     <span>{item}</span>

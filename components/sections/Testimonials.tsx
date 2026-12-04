@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Star, Quote, User } from "lucide-react";
 import FadeInWhenVisible from "@/components/animations/FadeInWhenVisible";
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 export default function Testimonials() {
   const [mounted, setMounted] = useState(false);
@@ -19,8 +19,8 @@ export default function Testimonials() {
     if (!mounted) return;
     
     const loadSettings = async () => {
-      const supabase = createClient();
-      const { data } = await supabase
+      const database = createClient();
+      const { data } = await database
         .from('site_settings')
         .select('testimonials_title, testimonials_subtitle')
         .single();
@@ -39,7 +39,7 @@ export default function Testimonials() {
       name: "Anh Tuấn",
       role: "Nhân viên văn phòng",
       rating: 5,
-      content: "Mình mua iPhone 13 loại A+ ở đây, máy đẹp như mới, pin 89%. Giá rẻ hơn mua mới gần 40% mà vẫn được bảo hành 12 tháng. Rất đáng tiền!",
+      content: "Mình mua iPhone 13 loại 1 ở đây, máy đẹp, pin 89%, có ảnh thật gửi qua email rất minh bạch. Giá tiết kiệm hơn gần 40% mà vẫn được bảo hành 6 tháng tại Refurbest. Rất đáng tiền!",
       product: "iPhone 13 128GB",
     },
     {
@@ -60,7 +60,7 @@ export default function Testimonials() {
       name: "Chị Hương",
       role: "Chủ shop thời trang",
       rating: 5,
-      content: "Mua iPhone 14 Pro về dùng thấy ổn áp, camera đẹp, pin trâu. Bảo hành 12 tháng nên yên tâm. Lần sau có nhu cầu sẽ tiếp tục ủng hộ shop.",
+      content: "Mua iPhone 14 Pro về dùng thấy ổn áp, camera đẹp, pin trâu. Còn bảo hành hãng nên cực kỳ yên tâm. Lần sau có nhu cầu sẽ tiếp tục ủng hộ shop.",
       product: "iPhone 14 Pro 256GB",
     },
   ];

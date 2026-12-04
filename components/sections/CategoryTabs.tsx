@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import ProductCard from "@/components/ProductCard";
 import { Grid3x3, List, ChevronRight, Filter, X } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import * as LucideIcons from "lucide-react";
 
 export default function CategoryTabs() {
@@ -24,10 +24,10 @@ export default function CategoryTabs() {
     const loadData = async () => {
       try {
         setLoading(true);
-        const supabase = createClient();
+        const database = createClient();
         
         // Load categories from backend
-        const { data: categoriesData, error: categoriesError } = await supabase
+        const { data: categoriesData, error: categoriesError } = await database
           .from('categories')
           .select('*')
           .order('name');
@@ -48,7 +48,7 @@ export default function CategoryTabs() {
         }
         
         // Load products from backend with variants
-        const { data: productsData, error: productsError } = await supabase
+        const { data: productsData, error: productsError } = await database
           .from('products')
           .select('*, specifications, variants:product_variants(*)')
           .eq('status', 'active');

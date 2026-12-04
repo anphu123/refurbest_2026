@@ -107,8 +107,8 @@ export default function SuccessPage() {
             <p className="text-lg text-gray-600 mb-2">
               Cảm ơn bạn đã tin tưởng và mua sắm tại cửa hàng của chúng tôi
             </p>
-            <p className="text-sm text-gray-500">
-              Chúng tôi sẽ gửi email xác nhận đơn hàng đến bạn trong vài phút tới
+            <p className="text-sm text-gray-600 max-w-lg mx-auto">
+              Refurbest cam kết gửi ảnh thực tế đúng máy qua email trong vòng <strong>5 phút</strong>. Quý khách vui lòng xác nhận giữ đơn trong vòng <strong>2 giờ</strong> qua Zalo hoặc gọi điện (<strong className="text-green-700">0288 8993 889</strong>) trước khi đơn hàng được giao đi.
             </p>
           </motion.div>
 

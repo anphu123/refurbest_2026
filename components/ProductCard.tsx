@@ -157,10 +157,8 @@ export default function ProductCard({ product, index, compact = false }: Product
                 <div className="mb-3 space-y-1.5">
                   {product.specifications.slice(0, 3).map((spec: any, index: number) => (
                     <div key={`${product.id}-spec-${index}`} className="flex items-center gap-2 text-xs text-gray-600">
-                      <span className="w-5 h-5 flex items-center justify-center bg-gray-100 rounded">
-                        <Sparkles className="w-3 h-3" />
-                      </span>
-                      <span>{spec.key}: {String(spec.value)}</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0" />
+                      <span className="truncate">{spec.key}: {String(spec.value)}</span>
                     </div>
                   ))}
                 </div>
@@ -416,12 +414,7 @@ export default function ProductCard({ product, index, compact = false }: Product
                 </>
               ) : (
                 <>
-                  <motion.div
-                    animate={{ rotate: [0, -10, 10, -10, 10, 0] }}
-                    transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 3 }}
-                  >
-                    <ShoppingCart className="w-4 h-4" />
-                  </motion.div>
+                  <ShoppingCart className="w-4 h-4" />
                   <span>Thêm vào giỏ</span>
                 </>
               )}
@@ -429,7 +422,7 @@ export default function ProductCard({ product, index, compact = false }: Product
           </motion.div>
 
           {/* Free shipping badge */}
-          {(priceMin ?? 0) >= 300000 && (
+          {(priceMin ?? 0) >= 2000000 && (
             <div className="mt-3 text-center">
               <span className="text-xs font-medium text-green-500 bg-green-50 px-3 py-1.5 rounded-full inline-flex items-center gap-1">
                 <Truck className="w-3 h-3" /> Miễn phí vận chuyển

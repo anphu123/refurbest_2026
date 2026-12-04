@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import * as LucideIcons from "lucide-react";
 import FadeInWhenVisible from "@/components/animations/FadeInWhenVisible";
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 interface WhyChooseItem {
   icon: string;
@@ -32,27 +32,27 @@ export default function WhyChooseUs() {
     },
     {
       icon: "Shield",
-      title: "12 tháng",
-      subtitle: "Bảo hành 12 tháng",
-      description: "Tất cả thiết bị đều được bảo hành 12 tháng. Ưu tiên bảo hành chính hãng nếu còn thời gian",
+      title: "6 tháng",
+      subtitle: "Bảo hành 6 tháng / Hãng",
+      description: "Còn bảo hành hãng sẽ bảo hành theo hãng; hết bảo hành hãng, Refurbest bảo hành 6 tháng (còn tem niêm phong)",
     },
     {
       icon: "RefreshCw",
-      title: "30 ngày",
-      subtitle: "Đổi trả 30 ngày",
-      description: "Đổi trả trong 30 ngày nếu lỗi kỹ thuật. Không thu phí đổi trả",
+      title: "7 ngày",
+      subtitle: "Đổi trả 7 ngày",
+      description: "Đổi trả trong 7 ngày khi máy nguyên vẹn, còn tem niêm phong và có video mở hộp/khui hàng",
     },
     {
       icon: "Truck",
-      title: "Miễn phí",
+      title: "Toàn quốc",
       subtitle: "Giao hàng toàn quốc",
-      description: "Miễn phí giao hàng với đơn từ 5 triệu. Giao nhanh 1-2 ngày nội thành",
+      description: "Phí vận chuyển tính theo biểu phí đơn vị vận chuyển. Giao nhanh 1–2 ngày nội thành",
     },
     {
       icon: "Headphones",
-      title: "24/7",
-      subtitle: "Hỗ trợ 24/7",
-      description: "Đội ngũ kỹ thuật luôn sẵn sàng hỗ trợ từ xa hoặc trực tiếp, xử lý nhanh chóng",
+      title: "07h30–22h00",
+      subtitle: "Hỗ trợ 07h30 – 22h00",
+      description: "Đội ngũ kỹ thuật sẵn sàng hỗ trợ từ 07h30 đến 22h00 hàng ngày qua hotline, Zalo và email",
     },
   ]);
 
@@ -64,8 +64,8 @@ export default function WhyChooseUs() {
     if (!mounted) return;
     
     const loadSettings = async () => {
-      const supabase = createClient();
-      const { data } = await supabase
+      const database = createClient();
+      const { data } = await database
         .from('site_settings')
         .select('why_choose_title, why_choose_subtitle, why_choose_items')
         .single();
@@ -88,12 +88,12 @@ export default function WhyChooseUs() {
   };
 
   return (
-    <section className="py-20 bg-white relative overflow-hidden">
-      {/* Animated background grid */}
-      <div className="absolute inset-0 opacity-5">
+    <section className="py-16 md:py-20 bg-white relative overflow-hidden">
+      {/* Subtle green grid */}
+      <div className="absolute inset-0 opacity-[0.03]">
         <div className="absolute inset-0" style={{
-          backgroundImage: 'linear-gradient(#dc2626 1px, transparent 1px), linear-gradient(90deg, #dc2626 1px, transparent 1px)',
-          backgroundSize: '50px 50px'
+          backgroundImage: 'linear-gradient(#16a34a 1px, transparent 1px), linear-gradient(90deg, #16a34a 1px, transparent 1px)',
+          backgroundSize: '48px 48px'
         }} />
       </div>
 
@@ -115,8 +115,8 @@ export default function WhyChooseUs() {
             return (
               <FadeInWhenVisible key={feature.title} delay={index * 0.1}>
                 <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="group relative bg-white rounded-3xl p-8 shadow-soft hover:shadow-large transition-all duration-300 border border-gray-100/50 overflow-hidden"
+                  whileHover={{ y: -2 }}
+                  className="group relative bg-white rounded-2xl p-6 md:p-7 shadow-soft hover:shadow-medium transition-all duration-200 border border-gray-200/80 overflow-hidden"
                 >
                   {/* Gradient background on hover */}
                   <div className="absolute inset-0 bg-gradient-to-br from-green-500 to-green-600 opacity-0 group-hover:opacity-5 transition-opacity duration-300" />

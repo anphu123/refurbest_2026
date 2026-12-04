@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { Save, Loader2, Plus, Trash2, Wrench } from "lucide-react";
 import Toast from "@/components/Toast";
 
@@ -29,7 +29,7 @@ export default function RefurbishmentProcessAdmin() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
-  const supabase = createClient();
+  const database = createClient();
 
   useEffect(() => {
     fetchSettings();
@@ -37,7 +37,7 @@ export default function RefurbishmentProcessAdmin() {
 
   const fetchSettings = async () => {
     try {
-      const { data, error } = await supabase.from("refurbishment_process_settings").select("*").single();
+      const { data, error } = await database.from("refurbishment_process_settings").select("*").single();
       if (error) throw error;
       setSettings(data);
     } catch (error) {
@@ -52,7 +52,7 @@ export default function RefurbishmentProcessAdmin() {
     if (!settings) return;
     setSaving(true);
     try {
-      const { error } = await supabase.from("refurbishment_process_settings").update(settings).eq("id", settings.id);
+      const { error } = await database.from("refurbishment_process_settings").update(settings).eq("id", settings.id);
       if (error) throw error;
       setToast({ message: "Lưu cài đặt thành công!", type: "success" });
     } catch (error) {

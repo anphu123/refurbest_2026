@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingBag, Search, Filter, Eye, X, Package, MapPin, Phone, Mail, CreditCard } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import type { Order, OrderItem } from "@/types";
 import Image from "next/image";
 import { useProvinces } from "@/lib/hooks/useProvinces";
@@ -42,8 +42,8 @@ export default function AdminOrdersPage() {
 
   const fetchOrders = async () => {
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase
+      const database = createClient();
+      const { data, error } = await database
         .from("orders")
         .select("*")
         .order("created_at", { ascending: false });
@@ -60,8 +60,8 @@ export default function AdminOrdersPage() {
   const updateOrderStatus = async (orderId: string, newStatus: string) => {
     try {
       setUpdatingStatusIds(prev => new Set(prev).add(orderId));
-      const supabase = createClient();
-      const { error } = await supabase
+      const database = createClient();
+      const { error } = await database
         .from("orders")
         .update({ status: newStatus })
         .eq("id", orderId);
@@ -104,7 +104,7 @@ export default function AdminOrdersPage() {
     setSelectedOrder(order);
     setLoadingOrderDetails(true);
     try {
-      const supabase = createClient();
+      const database = createClient();
       
       // Load districts and wards for the order's address
       if (order.city) {
@@ -115,7 +115,7 @@ export default function AdminOrdersPage() {
       }
       
       // Fetch order items with product details
-      const { data: items, error } = await supabase
+      const { data: items, error } = await database
         .from("order_items")
         .select(`
           *,

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { Save, Bot, Clock, FileText, Key, User, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Toast from "@/components/Toast";
@@ -46,11 +46,11 @@ export default function ChatbotSettingsPage() {
   const fetchSettings = async () => {
     try {
       setLoading(true);
-      const supabase = createClient();
+      const database = createClient();
       
       // Get first settings (should only have one)
       // Use maybeSingle() instead of single() to handle case when no rows exist
-      const { data, error } = await supabase
+      const { data, error } = await database
         .from('ai_settings')
         .select('*')
         .limit(1)
@@ -78,7 +78,7 @@ export default function ChatbotSettingsPage() {
       } else {
         // Create default settings if none exist
         try {
-          const { data: newData, error: insertError } = await supabase
+          const { data: newData, error: insertError } = await database
             .from('ai_settings')
             .insert({
               enabled: false,
@@ -133,7 +133,7 @@ export default function ChatbotSettingsPage() {
 
     try {
       setSaving(true);
-      const supabase = createClient();
+      const database = createClient();
 
       const updateData: any = {
         enabled: formData.enabled,
@@ -156,14 +156,14 @@ export default function ChatbotSettingsPage() {
       }
 
       if (settings) {
-        const { error } = await supabase
+        const { error } = await database
           .from('ai_settings')
           .update(updateData)
           .eq('id', settings.id);
 
         if (error) throw error;
       } else {
-        const { data: newData, error } = await supabase
+        const { data: newData, error } = await database
           .from('ai_settings')
           .insert({
             ...updateData,

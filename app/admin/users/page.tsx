@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Users, Search, Shield, Mail, User, Calendar, Key, Plus, Edit, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 interface UserInfo {
   id: string;
@@ -55,15 +55,15 @@ export default function UsersPage() {
         setUsers(data.users);
       } else {
         // Fallback: try to get current user at least
-        const supabase = createClient();
-        const { data: { user: currentUser } } = await supabase.auth.getUser();
+        const database = createClient();
+        const { data: { user: currentUser } } = await database.auth.getUser();
         if (currentUser) {
           setUsers([{
             id: currentUser.id,
             email: currentUser.email,
             created_at: currentUser.created_at,
             last_sign_in_at: currentUser.last_sign_in_at,
-            role: currentUser.email === 'admin@refurbest.vn' ? 'admin' : 'user',
+            role: currentUser.email === 'info@tnmgroup.vn' ? 'admin' : 'user',
             name: currentUser.user_metadata?.full_name,
             phone: currentUser.user_metadata?.phone
           }]);
@@ -75,15 +75,15 @@ export default function UsersPage() {
       
       // Fallback: try to get current user at least
       try {
-        const supabase = createClient();
-        const { data: { user: currentUser } } = await supabase.auth.getUser();
+        const database = createClient();
+        const { data: { user: currentUser } } = await database.auth.getUser();
         if (currentUser) {
           setUsers([{
             id: currentUser.id,
             email: currentUser.email,
             created_at: currentUser.created_at,
             last_sign_in_at: currentUser.last_sign_in_at,
-            role: currentUser.email === 'admin@refurbest.vn' ? 'admin' : 'user',
+            role: currentUser.email === 'info@tnmgroup.vn' ? 'admin' : 'user',
             name: currentUser.user_metadata?.full_name,
             phone: currentUser.user_metadata?.phone
           }]);
@@ -325,7 +325,7 @@ export default function UsersPage() {
                             >
                               <Edit className="w-4 h-4" />
                             </Button>
-                            {user.email !== 'admin@refurbest.vn' && (
+                            {user.email !== 'info@tnmgroup.vn' && (
                               <Button
                                 variant="ghost"
                                 size="sm"

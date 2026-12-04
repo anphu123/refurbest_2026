@@ -25,6 +25,7 @@ export default function CheckoutPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -59,10 +60,8 @@ export default function CheckoutPage() {
   // Tính toán dựa trên checkoutItems
   const totalPrice = checkoutItems.reduce((total, item) => total + ((item.product.price || 0) * item.quantity), 0);
 
-  // Tính phí vận chuyển
-  const FREE_SHIPPING_THRESHOLD = 2000000; // 2 triệu
-  const shippingFee = totalPrice >= FREE_SHIPPING_THRESHOLD ? 0 : 30000;
-  const amountNeededForFreeShipping = FREE_SHIPPING_THRESHOLD - totalPrice;
+  // Phí vận chuyển tính theo biểu phí thực tế của đơn vị vận chuyển (xác nhận khi chốt đơn)
+  const shippingFee = 0;
 
   // Scroll to top when page loads - scroll immediately first, then smooth
   useEffect(() => {
@@ -546,10 +545,37 @@ export default function CheckoutPage() {
                         </div>
                         <span className="font-medium">
                           {formData.paymentMethod === "cod" 
-                            ? "Thanh toán khi nhận hàng" 
-                            : "Thanh toán online - Chuyển khoản"}
+                            ? "Thanh toán khi nhận hàng (COD)" 
+                            : "Chuyển khoản ngân hàng (Vietcombank - STK: 1054836272)"}
                         </span>
                       </div>
+                    </div>
+
+                    {/* Legal Consent Checkbox (NĐ 52/2013/NĐ-CP) */}
+                    <div className="bg-green-50 border border-green-200 rounded-xl p-4">
+                      <label className="flex items-start gap-3 cursor-pointer text-sm text-gray-700">
+                        <input
+                          type="checkbox"
+                          checked={agreedToTerms}
+                          onChange={(e) => setAgreedToTerms(e.target.checked)}
+                          className="mt-1 w-4 h-4 accent-green-600 rounded border-gray-300 shrink-0"
+                        />
+                        <span>
+                          Tôi đã kiểm tra thông tin đơn hàng, giá bán, phí vận chuyển và đồng ý với{" "}
+                          <Link href="/chinh-sach#dieu-kien-cung-cap" target="_blank" className="text-green-700 font-semibold underline">
+                            Điều kiện cung cấp
+                          </Link>
+                          ,{" "}
+                          <Link href="/chinh-sach#van-chuyen" target="_blank" className="text-green-700 font-semibold underline">
+                            Chính sách giao hàng &amp; đổi trả
+                          </Link>
+                          {" "}và{" "}
+                          <Link href="/chinh-sach#bao-mat" target="_blank" className="text-green-700 font-semibold underline">
+                            Chính sách bảo mật
+                          </Link>
+                          {" "}của Refurbest.
+                        </span>
+                      </label>
                     </div>
                   </motion.div>
                 )}
@@ -586,7 +612,7 @@ export default function CheckoutPage() {
                   ) : (
                     <Button
                       onClick={handleSubmit}
-                      disabled={isProcessingPayment}
+                      disabled={isProcessingPayment || !agreedToTerms}
                       className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-6 sm:px-8 py-2.5 sm:py-3 w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isProcessingPayment ? (
@@ -615,43 +641,18 @@ export default function CheckoutPage() {
               transition={{ delay: 0.2 }}
               className="sticky top-4 sm:top-6 lg:top-8 space-y-4"
             >
-              {/* Free Shipping Progress */}
-              {totalPrice < FREE_SHIPPING_THRESHOLD && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="bg-gradient-to-r from-orange-50 to-yellow-50 border-2 border-orange-200 rounded-xl p-4"
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    <Sparkles className="w-5 h-5 text-orange-600" />
-                    <h3 className="font-bold text-orange-900">Miễn phí vận chuyển</h3>
+              {/* Carrier Shipping Notice */}
+              <div className="bg-green-50 border border-green-200 rounded-xl p-4">
+                <div className="flex items-start gap-2.5">
+                  <Truck className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+                  <div className="text-sm text-gray-700">
+                    <p className="font-bold text-green-900">Phí vận chuyển theo đơn vị vận chuyển</p>
+                    <p className="text-xs text-gray-600 mt-1">
+                      Phí giao hàng được tính theo biểu phí của đơn vị vận chuyển và thông báo cụ thể trước khi giao.
+                    </p>
                   </div>
-                  <p className="text-sm text-orange-800 mb-3">
-                    Mua thêm <span className="font-bold">{amountNeededForFreeShipping.toLocaleString('vi-VN')} đ</span> để được miễn phí vận chuyển
-                  </p>
-                  <div className="w-full bg-orange-200 rounded-full h-2">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${(totalPrice / FREE_SHIPPING_THRESHOLD) * 100}%` }}
-                      transition={{ duration: 0.5 }}
-                      className="bg-gradient-to-r from-orange-500 to-yellow-500 h-2 rounded-full"
-                    />
-                  </div>
-                </motion.div>
-              )}
-
-              {totalPrice >= FREE_SHIPPING_THRESHOLD && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-300 rounded-xl p-4"
-                >
-                  <div className="flex items-center gap-2">
-                    <Gift className="w-5 h-5 text-green-600" />
-                    <p className="font-bold text-green-900">🎉 Bạn được miễn phí vận chuyển!</p>
-                  </div>
-                </motion.div>
-              )}
+                </div>
+              </div>
 
               <OrderSummary items={checkoutItems} shippingFee={shippingFee} />
             </motion.div>

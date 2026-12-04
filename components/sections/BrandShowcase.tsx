@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import FadeInWhenVisible from "@/components/animations/FadeInWhenVisible";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 
 export default function BrandShowcase() {
   const [brands, setBrands] = useState<string[]>([]);
@@ -12,8 +12,8 @@ export default function BrandShowcase() {
   useEffect(() => {
     const loadBrands = async () => {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('products')
           .select('brand')
           .eq('status', 'active');

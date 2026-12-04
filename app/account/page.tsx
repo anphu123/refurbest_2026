@@ -33,7 +33,7 @@ export default function AccountPage() {
       router.push("/");
       return;
     }
-    if (user && user.email === 'admin@refurbest.vn') {
+    if (user && user.email === 'info@tnmgroup.vn') {
       router.push('/admin/dashboard');
       return;
     }

@@ -3,7 +3,7 @@
 import { Clock, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import Link from "next/link";
 
 interface NewsItem {
@@ -23,8 +23,8 @@ export default function NewsSection() {
   useEffect(() => {
     const fetchNews = async () => {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase
+        const database = createClient();
+        const { data, error } = await database
           .from('news')
           .select('id, title, slug, excerpt, image, published_at, created_at')
           .eq('status', 'published')

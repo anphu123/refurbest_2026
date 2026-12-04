@@ -29,7 +29,7 @@ export default function LoginPage() {
 
     if (result.success) {
       // If admin, go straight to admin dashboard
-      if (email.trim().toLowerCase() === 'admin@refurbest.vn') {
+      if (email.trim().toLowerCase() === 'info@tnmgroup.vn') {
         router.push('/admin/dashboard');
       } else {
         router.push('/');

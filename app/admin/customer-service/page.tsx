@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { useAuthStore } from "@/lib/stores/auth";
 import { motion } from "framer-motion";
 import { Send, Search, Package, Settings, MessageCircle, User, Clock, CheckCircle, Phone, Trash2 } from "lucide-react";
@@ -58,9 +58,9 @@ export default function CustomerServicePage() {
 
   const fetchUsers = async () => {
     try {
-      const supabase = createClient();
+      const database = createClient();
       // Query chat messages directly with user info
-      const { data: messagesData, error } = await supabase
+      const { data: messagesData, error } = await database
         .from('chat_messages')
         .select('user_id, user_email, user_name, user_phone, is_read, is_from_user, created_at')
         .order('created_at', { ascending: false });
@@ -140,8 +140,8 @@ export default function CustomerServicePage() {
 
   const fetchMessages = async (userId: string) => {
     try {
-      const supabase = createClient();
-      const { data } = await supabase
+      const database = createClient();
+      const { data } = await database
         .from('chat_messages')
         .select('*')
         .eq('user_id', userId)
@@ -152,7 +152,7 @@ export default function CustomerServicePage() {
         // Mark messages as read
         const unreadIds = data.filter(m => !m.is_read && m.is_from_user).map(m => m.id);
         if (unreadIds.length > 0) {
-          await supabase
+          await database
             .from('chat_messages')
             .update({ is_read: true })
             .in('id', unreadIds);
@@ -178,8 +178,8 @@ export default function CustomerServicePage() {
     setSending(true);
 
     try {
-      const supabase = createClient();
-      const { error } = await supabase
+      const database = createClient();
+      const { error } = await database
         .from('chat_messages')
         .insert({
           user_id: selectedUserId,
@@ -202,8 +202,8 @@ export default function CustomerServicePage() {
 
   const fetchUserOrders = async (userId: string) => {
     try {
-      const supabase = createClient();
-      const { data } = await supabase
+      const database = createClient();
+      const { data } = await database
         .from('orders')
         .select('*')
         .eq('user_id', userId)
@@ -216,8 +216,8 @@ export default function CustomerServicePage() {
 
   const fetchUserWarranty = async (userId: string) => {
     try {
-      const supabase = createClient();
-      const { data: ordersData } = await supabase
+      const database = createClient();
+      const { data: ordersData } = await database
         .from('orders')
         .select('id, created_at')
         .eq('user_id', userId)
@@ -229,7 +229,7 @@ export default function CustomerServicePage() {
       }
 
       const orderIds = ordersData.map(o => o.id);
-      const { data: orderItems } = await supabase
+      const { data: orderItems } = await database
         .from('order_items')
         .select('order_id, product_id')
         .in('order_id', orderIds);
@@ -240,7 +240,7 @@ export default function CustomerServicePage() {
       }
 
       const productIds = Array.from(new Set(orderItems.map(item => item.product_id)));
-      const { data: products } = await supabase
+      const { data: products } = await database
         .from('products')
         .select('*')
         .in('id', productIds);
@@ -302,8 +302,8 @@ export default function CustomerServicePage() {
 
     setDeleting(true);
     try {
-      const supabase = createClient();
-      const { data: { session } } = await supabase.auth.getSession();
+      const database = createClient();
+      const { data: { session } } = await database.auth.getSession();
       
       if (!session) {
         alert('Vui lòng đăng nhập lại');

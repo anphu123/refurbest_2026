@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { MessageCircle, Search, Send, Clock, CheckCircle, User, Trash2 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/database/client";
 import { useAuthStore } from "@/lib/stores/auth";
 
 export default function ContactsPage() {
@@ -24,14 +24,14 @@ export default function ContactsPage() {
   const fetchQuestions = async () => {
     try {
       setLoading(true);
-      const supabase = createClient();
+      const database = createClient();
       const [ua, a] = await Promise.all([
-        supabase
+        database
           .from("questions")
           .select("id, name, content, created_at, answer_text, answered_at, answered_by")
           .is('answered_at', null)
           .order("created_at", { ascending: false }),
-        supabase
+        database
           .from("questions")
           .select("id, name, content, created_at, answer_text, answered_at, answered_by")
           .not('answered_at', 'is', null)
@@ -53,10 +53,10 @@ export default function ContactsPage() {
     try {
       setSubmitting(true);
       setError(null);
-      const supabase = createClient();
+      const database = createClient();
       console.log('Submitting answer:', { questionId: selectedQuestion.id, answer: answerText.trim(), userId: user.id });
       
-      const { data, error: updateError } = await supabase
+      const { data, error: updateError } = await database
         .from("questions")
         .update({
           answer_text: answerText.trim(),
@@ -78,7 +78,7 @@ export default function ContactsPage() {
         setAnswerText("");
         await fetchQuestions();
         // Reload selected question to show answer
-        const updated = await supabase
+        const updated = await database
           .from("questions")
           .select("id, name, content, created_at, answer_text, answered_at, answered_by")
           .eq('id', selectedQuestion.id)
@@ -106,8 +106,8 @@ export default function ContactsPage() {
     }
 
     try {
-      const supabase = createClient();
-      const { error } = await supabase
+      const database = createClient();
+      const { error } = await database
         .from("questions")
         .delete()
         .eq('id', questionId);
